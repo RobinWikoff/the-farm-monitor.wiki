@@ -1,7 +1,7 @@
 # Model Purpose and Problem
 
 ## Core Question 1: What problem is the model solving?
-The model supports Farm Monitor decisions by turning operational and sensor data into actionable predictions/assessments for farm management.
+I want weather information that is specific to my location, includes the day's history, and tells me if my preset thresholds are met like "is it warm enough to wear shorts?".
 
 ## Scope
 - **Primary users:** farm operators and maintainers
