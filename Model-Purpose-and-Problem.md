@@ -6,7 +6,7 @@ I want weather information that is specific to my location, includes the day's h
 To answer these questions, we are using weather data from APIs as well as local sensor and locally collected data. We are also curious about The Farm and have some general "what is going on" data interests, like incorporating iNaturalist data in the future to see the biodiversity on The Farm, as Stewards of The Farm.
 
 ## Context
-This section captures the operating context for the model, including the farm environment, data sources, stakeholders, and decision-making setting.
+This section captures the operating context for the model, including the farm environment, stakeholders, data sources, and decision-making setting.
 
 ### The Farm Environment
 
