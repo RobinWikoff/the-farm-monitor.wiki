@@ -1,1 +1,18 @@
-Welcome to the the-farm-monitor wiki!
+# Farm Monitor Model Documentation
+
+This wiki provides baseline model documentation for Farm Monitor and answers five core questions:
+1. **What problem is the model solving?**
+2. **How does the model work?**
+3. **How do we know it works?**
+4. **Where can it fail and what are the risks?**
+5. **How is change tracked and governed?**
+
+Use the sidebar pages for detailed sections and evidence links. Documentation should map narrative text to **C4-style architecture views** and to **traceability artifacts** (GitHub issues, pull requests, and commits).
+
+## Quick Links
+- [[Model-Purpose-and-Problem]]
+- [[Model-Architecture-and-Behavior]]
+- [[Model-Validation-and-Evidence]]
+- [[Model-Limitations-and-Risks]]
+- [[Model-Change-Log-and-Traceability]]
+- [[Model-Documentation-Process]]
