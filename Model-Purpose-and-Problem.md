@@ -1,7 +1,9 @@
 # Model Purpose and Problem
 
 ## Core Question 1: What problem is the model solving?
-I want weather information that is specific to my location, includes the day's history, and tells me if my preset thresholds are met like "is it warm enough to wear shorts?". Standard solutions like weather.com do not show these data trends, they are not for my precise location, and don't include options for custom thresholds, inferences, or alerts. We want to make data-driven decisions about farm management, like "is the weather nice enough for the cats to be outside?"
+We at The Farm want to have information that is accurate and specific to our location and microclimate. We want to use this information to make decisions about farm management like "is the weather nice enough for the cats to be outdoor in their pen?"
+Standard weather data solutions like weather.com do not show historical data, they are not for my precise location, and don't include options for custom thresholds, inferences, or alerts.
+Without custom thresholds and inferences in this Farm Monitor, I cannot quickly determine if the weather outside is nice for the cats: if it is warm enough for the cats, the wind is not blowing too hard, and there is no rain or snow soon.
 
 To answer these questions, we are using weather data from APIs as well as local sensor and locally collected data. We are also curious about The Farm and have some general "what is going on" data interests, like incorporating iNaturalist data in the future to see the biodiversity on The Farm, as Stewards of The Farm.
 
