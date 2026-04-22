@@ -18,7 +18,7 @@ The human farm residents are the stakeholders and stewards for decision making a
 
 ### Data Sources
 
-Data sources include both external data streams such as Weather APIs and Land Sat data, internal data streams like local weatherstation data and other local sensors and data collection projects like flora and fauna cataloging. The easiest data to get is the Weather API data, it combines well and updates frequently. While local sensors require physcial infrastructure instgallation and management that have thusfar been too big of barriers/costs to get started on.
+Data sources include both external data streams such as Weather APIs and Landsat data, internal data streams like local weather station data and other local sensors, and data collection projects like flora and fauna cataloging. The easiest data to get is the Weather API data; it combines well and updates frequently. Local sensors require physical infrastructure installation and management that have thus far been too big of barriers/costs to get started on.
 
 ## Scope
 - **Primary users:** farm operators and maintainers
