@@ -28,6 +28,8 @@ These are the current data sources being used:
 | Open-Meteo Forecast API | External API | Wind source override (hourly/current wind speed, gust, direction) | Refreshed with app data fetch cycle; guarded by dev API budgets/cooldowns |
 | Local sample weather payload | Internal/local fallback | Development sample mode and emergency fallback when live API data is unavailable | Static/local; used when explicitly requested or during outage fallback |
 
+Maintenance note: keep this table synced with the app's active data-source logic and the in-app "About the Data Sources" section. Update this table only when providers, fields, or source roles change.
+
 These are the planned/future data sources:
 
 | Source | Type | Planned Use in App | Update Pattern |
@@ -37,8 +39,6 @@ These are the planned/future data sources:
 | iNaturalist | External API or ? | Flora and Fauna GIS and time catalog with information about trends or surprises and pest management | Daily or weekly? it depends on the data collection process and plan and need or use for data. |
 | Kitty Cam | External API with bridge? | Which kitties are currently in the pen, how long have they been out? Are they wanting to come in? | Motion or event triggered recording so as needed or as triggered |
 | Land Satalite Data | External API? not easy to set up | Soil Moisture and lots of other data not sure what would be useful and for why | Data timing is in 3 hour averages I think look back at notes too |
-
-Maintenance note: keep this table synced with the app's active data-source logic and the in-app "About the Data Sources" section. Update this table only when providers, fields, or source roles change.
 
 ## Scope
 - **Primary users:** farm operators and maintainers
