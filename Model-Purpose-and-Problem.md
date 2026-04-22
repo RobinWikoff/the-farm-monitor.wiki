@@ -12,6 +12,10 @@ This section captures the operating context for the model, including the farm en
 
 The Farm is a section of land nearly 12 acres in size, with dimensions of zzz feet deep by zzz feet wide. The land is located at 3300 feet elevation, in Colorado, USA, in the bioregion High Plains. The neighboring lands are mostly agricultural, the road in front is an unpaved dirt road. The Farm residents include 4 or so humans and 4 cats living in a large house (CasAzul), a few travel trailer RVs with 1 or 2 humans, and 3 or so cows raised for meat. There are lots of land management goals and ongoing projects.
 
+### Stakeholders
+
+The human farm residents are the stakeholders and stewards for decision making about the land in general. For this project, Robin is the developer, along with Alex's technical guidance. The end users include Robin and Alex and the other human residents. Feedback from end users are incorporated if possible into the next iteration of the end user application/interface, for example a resident wanted Actual temperature not just Feels Like so we added a toggle in the sidebar to switch between Feels Like and Actual temperature on all the charts and banners on the app. After a new version release, the developer often seeks feedback about the new interface, or just wants to tell people about it.
+
 ## Scope
 - **Primary users:** farm operators and maintainers
 - **Business goal:** improve consistency, timeliness, and quality of operational decisions
