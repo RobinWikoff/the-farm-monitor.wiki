@@ -36,6 +36,7 @@ These are the planned/future data sources:
 | Indoor Temperature Sensors | External API via Bridge | Live current indoor conditions compared to outdoor conditions: should user open or close windows or use a heater or air conditioner or fan? Or wear a sweater? | Live/current or updated every 5 minutes |
 | iNaturalist | External API or ? | Flora and Fauna GIS and time catalog with information about trends or surprises and pest management | Daily or weekly? it depends on the data collection process and plan and need or use for data. |
 | Kitty Cam | External API with bridge? | Which kitties are currently in the pen, how long have they been out? Are they wanting to come in? | Motion or event triggered recording so as needed or as triggered |
+| Land Satalite Data | External API? not easy to set up | Soil Moisture and lots of other data not sure what would be useful and for why | Data timing is in 3 hour averages I think look back at notes too |
 
 Maintenance note: keep this table synced with the app's active data-source logic and the in-app "About the Data Sources" section. Update this table only when providers, fields, or source roles change.
 
