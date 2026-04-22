@@ -16,6 +16,10 @@ The Farm is a section of land nearly 12 acres in size, with dimensions of zzz fe
 
 The human farm residents are the stakeholders and stewards for decision making about the land in general. For this project, Robin is the developer, along with Alex's technical guidance. The end users include Robin and Alex and the other human residents. Feedback from end users are incorporated if possible into the next iteration of the end user application/interface, for example a resident wanted Actual temperature not just Feels Like so we added a toggle in the sidebar to switch between Feels Like and Actual temperature on all the charts and banners on the app. After a new version release, the developer often seeks feedback about the new interface, or just wants to tell people about it.
 
+### Data Sources
+
+Data sources include both external data streams such as Weather APIs and Land Sat data, internal data streams like local weatherstation data and other local sensors and data collection projects like flora and fauna cataloging. The easiest data to get is the Weather API data, it combines well and updates frequently. While local sensors require physcial infrastructure instgallation and management that have thusfar been too big of barriers/costs to get started on.
+
 ## Scope
 - **Primary users:** farm operators and maintainers
 - **Business goal:** improve consistency, timeliness, and quality of operational decisions
