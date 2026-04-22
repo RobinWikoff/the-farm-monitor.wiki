@@ -33,6 +33,7 @@ These are the planned/future data sources:
 | Source | Type | Planned Use in App | Update Pattern |
 |---|---|---|---|
 | Local Weather Station | External API | Live current conditions that are accurate for The Farm's microclimate | Live/current + hourly refresh every ~5 minutes |
+| Indoor Temperature Sensors | External API via Bridge | Live current indoor conditions compared to outdoor conditions: should user open or close windows or use a heater or air conditioner or fan? Or wear a sweater? | Live/current or updated every 5 minutes |
 
 Maintenance note: keep this table synced with the app's active data-source logic and the in-app "About the Data Sources" section. Update this table only when providers, fields, or source roles change.
 
