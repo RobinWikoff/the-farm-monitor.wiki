@@ -1,7 +1,7 @@
 # Model Purpose and Problem
 
 ## Core Question 1: What problem is the model solving?
-I want weather information that is specific to my location, includes the day's history, and tells me if my preset thresholds are met like "is it warm enough to wear shorts?".
+I want weather information that is specific to my location, includes the day's history, and tells me if my preset thresholds are met like "is it warm enough to wear shorts?". We want to make data-driven decisions about farm management, like "is the weather nice enough for the cats to be outside?" To answer these questions, we are using weather data from APIs as well as local sensor and locally collected data. We are also curious about The Farm and have some general "what is going on" data interests, like incorporating iNaturalist data in the future to see the biodiversity on The Farm, as Stewards of The Farm.
 
 ## Scope
 - **Primary users:** farm operators and maintainers
