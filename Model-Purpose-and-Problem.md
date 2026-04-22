@@ -56,9 +56,23 @@ The business goal of this project is to improve the consistency, timeliness, and
 The outputs currently in scope are weather-informed summaries, thresholds, comparisons, indicators, and other interface features that help users interpret conditions on The Farm. This includes outputs that support immediate decisions, provide context from recent or historical conditions, and suggest what is going on in a way that is useful for human judgment rather than replacing it.
 
 ## Out of Scope
-- Fully autonomous decision-making without human review
-- Use cases not represented in approved requirements
+This section defines what this project is not intended to do at the current stage, so expectations stay realistic and the model remains aligned with human oversight and approved requirements.
+
+### Human Review Boundaries
+
+This project is not intended to make fully autonomous decisions without human review. The model and app are meant to support human judgment by organizing information and surfacing useful patterns, not by replacing the people responsible for interpreting conditions and deciding what actions to take.
+
+### Excluded Use Cases
+
+Use cases that are not represented in approved requirements, documented project goals, or agreed future planning are out of scope for the current version of this work. New ideas may be explored later, but they should be evaluated and documented before they are treated as part of the model's intended purpose.
 
 ## Traceability
-- Link each requirement to a GitHub issue (e.g., `#REQ-xxx`)
-- Link implementation milestones to pull requests and commits
+This section describes how requirements, implementation work, and documentation updates should stay connected so the project history remains understandable over time.
+
+### Requirement Tracking
+
+Each requirement should be linked to a GitHub issue so that the purpose, discussion, and acceptance of that requirement can be traced over time. Where possible, requirements should use a consistent naming or numbering approach so they can be referenced clearly across documentation and implementation discussions.
+
+### Implementation Links
+
+Implementation milestones should be linked to pull requests and commits so changes in the app or supporting documents can be traced back to the requirement or decision that motivated them. This helps show how the model evolved, what changed when, and what evidence supports the current state of the project.
