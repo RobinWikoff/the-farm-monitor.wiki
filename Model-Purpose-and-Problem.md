@@ -10,7 +10,7 @@ This section captures the operating context for the model, including the farm en
 
 ### The Farm Environment
 
-The Farm is a section of land nearly 12 acres in size, with dimensions of zzz feet deep by zzz feet wide. The land is located at 3300 feet elevation, in Colorado, USA, in the bioregion High Plains. The neighboring lands are mostly agricultural, the road in front is an unpaved dirt road. The Farm residents include 4 or so humans and 4 cats living in a large house (CasAzul), a few travel trailer RVs with 1 or 2 humans, and 3 or so cows raised for meat. There are lots of land management goals and ongoing projects.
+ The Farm is a section of land over 12 acres in size, with dimensions of 1300 feet deep by 430 feet wide. The land is located at 3300 feet elevation, in Colorado, USA, in the bioregion High Plains. The neighboring lands are mostly agricultural, the road in front is an unpaved dirt road. The Farm residents include 4 or so humans and 4 cats living in a large house (CasAzul), a few travel trailer RVs with 1 or 2 humans, and 3 or so cows raised for meat. There are lots of land management goals and ongoing projects.
 
 ### Stakeholders
 
