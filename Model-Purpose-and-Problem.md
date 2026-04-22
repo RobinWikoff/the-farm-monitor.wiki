@@ -8,6 +8,8 @@ To answer these questions, we are using weather data from APIs as well as local 
 ## Context
 This section captures the operating context for the model, including the farm environment, data sources, stakeholders, and decision-making setting.
 
+### The Farm Environment
+
 The Farm is a section of land nearly 12 acres in size, with dimensions of zzz feet deep by zzz feet wide. The land is located at 3300 feet elevation, in Colorado, USA, in the bioregion High Plains. The neighboring lands are mostly agricultural, the road in front is an unpaved dirt road. The Farm residents include 4 or so humans and 4 cats living in a large house (CasAzul), a few travel trailer RVs with 1 or 2 humans, and 3 or so cows raised for meat. There are lots of land management goals and ongoing projects.
 
 ## Scope
