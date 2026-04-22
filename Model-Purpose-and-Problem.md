@@ -20,6 +20,16 @@ The human farm residents are the stakeholders and stewards for decision making a
 
 Data sources include both external data streams such as Weather APIs and Landsat data, internal data streams like local weather station data and other local sensors, and data collection projects like flora and fauna cataloging. The easiest data to get is the Weather API data; it combines well and updates frequently. Local sensors require physical infrastructure installation and management that have thus far been too big of barriers/costs to get started on.
 
+These are the current data sources being used:
+
+| Source | Type | Current Use in App | Update Pattern |
+|---|---|---|---|
+| Visual Crossing Timeline API | External API | Live current conditions, hourly forecast, precipitation/humidity/snow fields, AQI/pollutants, and 5-year historical band | Live/current + hourly refresh every ~5 minutes; historical band refreshes daily |
+| Open-Meteo Forecast API | External API | Wind source override (hourly/current wind speed, gust, direction) | Refreshed with app data fetch cycle; guarded by dev API budgets/cooldowns |
+| Local sample weather payload | Internal/local fallback | Development sample mode and emergency fallback when live API data is unavailable | Static/local; used when explicitly requested or during outage fallback |
+
+Maintenance note: keep this table synced with the app's active data-source logic and the in-app "About the Data Sources" section. Update this table only when providers, fields, or source roles change.
+
 ## Scope
 - **Primary users:** farm operators and maintainers
 - **Business goal:** improve consistency, timeliness, and quality of operational decisions
