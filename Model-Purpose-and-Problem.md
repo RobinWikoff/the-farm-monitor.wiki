@@ -28,6 +28,12 @@ These are the current data sources being used:
 | Open-Meteo Forecast API | External API | Wind source override (hourly/current wind speed, gust, direction) | Refreshed with app data fetch cycle; guarded by dev API budgets/cooldowns |
 | Local sample weather payload | Internal/local fallback | Development sample mode and emergency fallback when live API data is unavailable | Static/local; used when explicitly requested or during outage fallback |
 
+These are the planned/future data sources:
+
+| Source | Type | Planned Use in App | Update Pattern |
+|---|---|---|---|
+| Local Weather Station | External API | Live current conditions that are accurate for The Farm's microclimate | Live/current + hourly refresh every ~5 minutes |
+
 Maintenance note: keep this table synced with the app's active data-source logic and the in-app "About the Data Sources" section. Update this table only when providers, fields, or source roles change.
 
 ## Scope
