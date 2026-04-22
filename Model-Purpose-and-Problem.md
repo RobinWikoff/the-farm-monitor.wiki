@@ -41,9 +41,19 @@ These are the planned/future data sources:
 | Land Satalite Data | External API? not easy to set up | Soil Moisture and lots of other data not sure what would be useful and for why | Data timing is in 3 hour averages I think look back at notes too |
 
 ## Scope
-- **Primary users:** farm operators and maintainers
-- **Business goal:** improve consistency, timeliness, and quality of operational decisions
-- **In-scope outputs:** model predictions, confidence indicators, and recommended follow-up actions
+This section defines who the model is for, what decisions it is meant to support, and what kinds of outputs are currently in scope for this project.
+
+### Primary Users
+
+The primary users are the human residents and stewards of The Farm, especially the people making day-to-day decisions about comfort, animal care, land management, and observation of changing conditions on the property. The main users at this stage are Robin and Alex, with the wider household as additional end users when the app provides useful information for shared decision making.
+
+### Business Goal
+
+The business goal of this project is to improve the consistency, timeliness, and usefulness of operational decisions on The Farm by turning scattered environmental data into a simple, readable, location-specific interface. The model should help users answer practical questions quickly, reduce guesswork, and support better choices about farm conditions and activities.
+
+### In-Scope Outputs
+
+The outputs currently in scope are weather-informed summaries, thresholds, comparisons, indicators, and other interface features that help users interpret conditions on The Farm. This includes outputs that support immediate decisions, provide context from recent or historical conditions, and suggest what is going on in a way that is useful for human judgment rather than replacing it.
 
 ## Out of Scope
 - Fully autonomous decision-making without human review
