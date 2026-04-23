@@ -20,7 +20,7 @@ The primary actors are the human residents and stewards of The Farm, with Robin 
 
 ### External Systems and Data Providers
 
-At C1, Farm Monitor depends on external weather providers and other future data sources. Current external systems include Visual Crossing Timeline API for current, forecast, and historical weather fields, and Open-Meteo Forecast API for wind-focused data. The context also includes optional local fallback payloads during outages and planned integrations such as local weather station feeds, indoor sensors via bridge, iNaturalist, Kitty Cam, and land satellite data.
+At C1, Farm Monitor depends on both current live weather providers and planned future data integrations. Current external systems include Visual Crossing Timeline API for current, forecast, and historical weather fields, and Open-Meteo Forecast API for wind-focused data. The context also includes local sample payloads and local file-state dependencies used for fallback reliability. Planned integrations include local weather station feeds, indoor sensors via bridge, iNaturalist, Kitty Cam bridge/API data, and land satellite data.
 
 ### System Boundary and Responsibility
 
