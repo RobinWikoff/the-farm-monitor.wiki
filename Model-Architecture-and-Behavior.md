@@ -93,6 +93,26 @@ Temperature/wind trends, kitty comfort, AQI interpretation, and chart generation
 7. Banner, metric, and chart builders transform computed values into user-visible dashboard outputs with status and reliability context.
 8. Final UI composition renders sidebar controls, data-source context, warning/status messaging, and charted outputs so residents can make human-reviewed farm decisions.
 
+## Q2 Traceability to C4 Working Docs
+This section maps each Q2 narrative level to the working C4 documentation files in the repository so updates can stay synchronized.
+
+### C1 Source
+
+- `docs/c4/c1-system-context.md`
+
+### C2 Source
+
+- `docs/c4/c2-container-diagram.md`
+
+### C3 Source
+
+- `docs/c4/c3-component-diagram.md`
+
+### C4 Source
+
+- `docs/c4/c4-code-level-diagram.md`
+- `docs/c4/c4-ui-feature-map.md`
+
 ## Required References
 - Diagram or narrative section for each C4 level
 - Source links to relevant modules and commits
