@@ -26,11 +26,72 @@ At C1, Farm Monitor depends on external weather providers and other future data 
 
 Farm Monitor is a decision-support system, not an autonomous decision maker. Its responsibility is to ingest and organize data, apply useful thresholds/inferences, and present interpretable outputs to humans. Final decisions remain with farm residents, consistent with the project's human-review boundary.
 
+## C2: Container View
+This section describes the major runtime containers in The Farm Monitor and how data moves between user interaction, external providers, and persisted local state.
+
+### Primary Runtime Container
+
+The primary container is the Streamlit Weather Dashboard application (`app.py`). This container is responsible for runtime profile resolution, external data fetches, fallback behavior, analytics, and UI rendering in one deployable runtime process.
+
+### Supporting State Container
+
+A local state container (JSON and CSV files on disk) stores guardrail usage/cooldown state and historical weather cache artifacts used for reliability during API failures or budget/cooldown limits. This local persistence is architecturally significant because it enables practical fallback behavior between sessions.
+
+### External Container Relationships
+
+The dashboard container calls Visual Crossing for forecast/current weather plus historical band data and calls Open-Meteo for wind enrichment/override data. The container then merges these provider datasets into a normalized internal shape for downstream analytics and visualization.
+
+### Operational Reliability at Container Level
+
+Container behavior changes by runtime profile (`prod`, `dev-safe`, `dev-live`, `ci-non-live`, `ci-live-manual`) and guardrail state. When live calls are blocked or fail, the system falls back to cached/session/sample paths depending on data domain, preserving decision-support continuity.
+
+## C3: Component View
+This section describes the key internal components inside the Weather Dashboard container and the responsibilities each component owns.
+
+### Runtime and Guardrail Components
+
+The Runtime Config Resolver validates profile and environment constraints, while the Dev Guardrail Manager enforces API budgets/cooldowns and records blocked attempts. Together, these components determine whether live provider calls are permitted and what fallback messaging should be shown.
+
+### Data Ingestion and Fallback Components
+
+The Data Ingestion Layer retrieves forecast/current weather, historical bands, and wind enrichment data from configured providers. The Fallback Orchestrator manages cascading fallback behavior (live to cached/session/sample) and routes normalized datasets to downstream components even during partial outages.
+
+### Analytics and Interpretation Components
+
+The Domain Analytics component computes trend deltas, threshold evaluations, comfort-status logic, and interpretation labels (such as AQI category text). These outputs are prepared to support quick human judgment rather than opaque model-only output.
+
+### Presentation Components
+
+Chart Builder components produce temperature, wind, precipitation, and air-quality visual encodings. UI Composition then renders sidebar controls, metrics, banners, tables, and charts as a coherent operational dashboard state.
+
+## C4: Code and Runtime View
+This section maps architecture behavior to concrete runtime functions and execution flow in code.
+
+### Runtime Entry and Orchestration
+
+`run_app` is the top-level orchestration entry point and controls profile validation, data acquisition, fallback sequencing, analytics execution, and final rendering. The runtime sequence is designed to continue delivering useful UI output even when one or more live data paths are unavailable.
+
+### Key Code-Level Modules
+
+Code-level behavior centers on `RuntimeConfig`, `Guardrails`, `WeatherIngestion`, `HistoricalCache`, `Analytics`, `StatusBanners`, and `Visualization`. `Guardrails` can raise `DevAPIBlockedError` when live requests are disallowed, while `guarded_requests_get` centralizes call gating and cooldown recording for provider requests.
+
+### Code-Level Fallback Behavior
+
+Forecast/current data follows a live-to-session-to-sample path. Historical band data follows a live-to-disk-cache-to-session path, then can surface as unavailable if all fallbacks fail. Wind data follows Open-Meteo live-to-session-wind-cache and then forecast-wind-only behavior as a reduced mode.
+
+### Traceable Function Paths
+
+Temperature/wind trends, kitty comfort, AQI interpretation, and chart generation are implemented in explicit functions that connect directly to user-visible sections. This allows architecture claims to be validated against code paths and test coverage.
+
 ## Baseline Inference Flow
-1. Input data is collected and schema-validated.
-2. Features are computed and normalized.
-3. Model inference runs with versioned artifacts.
-4. Outputs are post-processed and emitted with metadata.
+1. Runtime profile and environment settings are resolved and validated to determine whether live API calls are allowed and how guardrails are enforced.
+2. Guardrail state is loaded and checked (budget, cooldown, blocked counters), and provider calls are allowed or blocked per profile and current limits.
+3. Live weather inputs are requested from Visual Crossing (forecast/current and historical band) plus Open-Meteo (wind), with centralized request gating and cooldown recording on provider throttling.
+4. If live acquisition fails or is blocked, fallback cascades are applied by domain (forecast/current: live to session to sample; historical: live to disk cache to session; wind: live to session wind cache to forecast-only).
+5. Retrieved datasets are normalized and merged into consistent structures for downstream calculations and visualization.
+6. Domain analytics compute trend deltas, threshold checks, kitty comfort status, AQI interpretation, and related summary indicators.
+7. Banner, metric, and chart builders transform computed values into user-visible dashboard outputs with status and reliability context.
+8. Final UI composition renders sidebar controls, data-source context, warning/status messaging, and charted outputs so residents can make human-reviewed farm decisions.
 
 ## Required References
 - Diagram or narrative section for each C4 level
