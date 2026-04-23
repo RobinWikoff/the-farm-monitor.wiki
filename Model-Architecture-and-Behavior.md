@@ -8,6 +8,11 @@ Document model behavior using a **C4 narrative mapping**:
 - **Code/Runtime (C4):** key classes/functions, model version loading, and execution flow
 
 ## C1: System Context
+
+![C1 - System Context](images/c4/c1-system-context.png)
+
+[SVG version (zoom-friendly)](images/c4/c1-system-context.svg)
+
 This section describes Farm Monitor at the context level: who uses it, which external systems provide data, and what boundary the system has in day-to-day farm decision support.
 
 ### System Purpose at Context Level
@@ -27,6 +32,11 @@ At C1, Farm Monitor depends on both current live weather providers and planned f
 Farm Monitor is a decision-support system, not an autonomous decision maker. Its responsibility is to ingest and organize data, apply useful thresholds/inferences, and present interpretable outputs to humans. Final decisions remain with farm residents, consistent with the project's human-review boundary.
 
 ## C2: Container View
+
+![C2 - Container Diagram](images/c4/c2-container-diagram.png)
+
+[SVG version (zoom-friendly)](images/c4/c2-container-diagram.svg)
+
 This section describes the major runtime containers in The Farm Monitor and how data moves between user interaction, external providers, and persisted local state.
 
 ### Primary Runtime Container
@@ -46,6 +56,11 @@ The dashboard container calls Visual Crossing for forecast/current weather plus 
 Container behavior changes by runtime profile (`prod`, `dev-safe`, `dev-live`, `ci-non-live`, `ci-live-manual`) and guardrail state. When live calls are blocked or fail, the system falls back to cached/session/sample paths depending on data domain, preserving decision-support continuity.
 
 ## C3: Component View
+
+![C3 - Component Diagram](images/c4/c3-component-diagram.png)
+
+[SVG version (zoom-friendly)](images/c4/c3-component-diagram.svg)
+
 This section describes the key internal components inside the Weather Dashboard container and the responsibilities each component owns.
 
 ### Runtime and Guardrail Components
@@ -65,6 +80,11 @@ The Domain Analytics component computes trend deltas, threshold evaluations, com
 Chart Builder components produce temperature, wind, precipitation, and air-quality visual encodings. UI Composition then renders sidebar controls, metrics, banners, tables, and charts as a coherent operational dashboard state.
 
 ## C4: Code and Runtime View
+
+![C4 - Code-Level Diagram](images/c4/c4-code-level-diagram.png)
+
+[SVG version (zoom-friendly)](images/c4/c4-code-level-diagram.svg)
+
 This section maps architecture behavior to concrete runtime functions and execution flow in code.
 
 ### Runtime Entry and Orchestration
