@@ -18,18 +18,23 @@ All other model narrative pages currently grouped under `Academic-Archive` are r
 - In-repo docs can exist for engineering workflows, but wiki pages must contain an equivalent summary and reference index.
 - If a source doc changes model behavior/process expectations, update the linked wiki section in the same change window.
 
+## Reference Linking Standard
+- When referencing GitHub issues, pull requests, commits, source files, or external evidence, use clickable hyperlinks (not plain text IDs).
+- In tables like Active Parity Chain, Feature Lineage, and evidence maps, every resolvable issue/PR reference should be a direct link.
+- For in-repo source file references, prefer direct links to the canonical repository path.
+
 ## Consolidated Reference Index
 
 This index merges reference/process docs into one wiki-maintained map.
 
 | In-Repo Reference | Wiki Page/Section to Keep in Sync | What Must Be Reflected in Wiki |
 |---|---|---|
-| `docs/feature-requirements.md` | `Dashboard-Feature-Requirements-and-Logic` | Behavior rules, section requirements, semantic logic |
-| `docs/rust-phase-c-ui-parity-checklist.md` | `Rust-Parity-and-Acceptance-Criteria` | Parity checklist status, known deviations, validation gates |
-| `docs/Model_documentation_process.md` | `Model-Documentation-Process` | Wiki workflow, traceability expectations, C4 maintenance steps |
-| `docs/ProcessPreferencesNotes.md` | `Process-Preferences-and-Issue-SOP` | Transfer/process SOPs used by maintainers |
-| `docs/ops.md` | `Operations-Reference` | Secret handling, restore process, branch protection policy |
-| `docs/c4/*.md` | `Academic-Archive` -> `Model-Architecture-and-Behavior` | Architecture narrative alignment with archived C4 source files |
+| [`docs/feature-requirements.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/feature-requirements.md) | `Dashboard-Feature-Requirements-and-Logic` | Behavior rules, section requirements, semantic logic |
+| [`docs/rust-phase-c-ui-parity-checklist.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/rust-phase-c-ui-parity-checklist.md) | `Rust-Parity-and-Acceptance-Criteria` | Parity checklist status, known deviations, validation gates |
+| [`docs/Model_documentation_process.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/Model_documentation_process.md) | `Model-Documentation-Process` | Wiki workflow, traceability expectations, C4 maintenance steps |
+| [`docs/ProcessPreferencesNotes.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/ProcessPreferencesNotes.md) | `Process-Preferences-and-Issue-SOP` | Transfer/process SOPs used by maintainers |
+| [`docs/ops.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/ops.md) | `Operations-Reference` | Secret handling, restore process, branch protection policy |
+| [`docs/c4/*.md`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/c4) | `Academic-Archive` -> `Model-Architecture-and-Behavior` | Architecture narrative alignment with archived C4 source files |
 
 ## Standard Update Workflow
 1. Open or update an issue describing documentation impact.
@@ -40,7 +45,7 @@ This index merges reference/process docs into one wiki-maintained map.
 
 ## C4 Maintenance Workflow
 - Run: `./scripts/c4_docs_workflow.sh --range HEAD~1..HEAD`
-- If architecture-relevant files changed, update `docs/c4/*` and then sync `Model-Architecture-and-Behavior` under Academic Archive.
+- If architecture-relevant files changed, update [`docs/c4/*`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/c4) and then sync `Model-Architecture-and-Behavior` under Academic Archive.
 - Promote C4 content back into the active working set only when it is needed for an in-flight implementation/parity decision.
 
 ## Security & Recovery Notes (Maintainer Summary)
@@ -57,7 +62,7 @@ This index merges reference/process docs into one wiki-maintained map.
 - Reference index entries above still point to the correct wiki sections.
 
 ## Maintenance Rule
-When any process/reference doc under `docs/` is updated, this wiki page must be reviewed and updated if the change affects behavior, governance, or maintenance workflow.
+When any process/reference doc under [`docs/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs) is updated, this wiki page must be reviewed and updated if the change affects behavior, governance, or maintenance workflow.
 
 ## Notes on Methods
 
@@ -65,13 +70,13 @@ When any process/reference doc under `docs/` is updated, this wiki page must be 
 
 The following files were archived because they are historical/draft artifacts and not part of the active dashboard/runtime workflows.
 
-- `docs/chat_history/chat01.json` -> `docs/archive/2026-05-workflow-cleanup/chat_history/chat01.json`
-- `docs/chat_history/chat02.json` -> `docs/archive/2026-05-workflow-cleanup/chat_history/chat02.json`
-- `docs/chat_history/chat03.json` -> `docs/archive/2026-05-workflow-cleanup/chat_history/chat03.json`
-- `docs/chat_history/chat04.json` -> `docs/archive/2026-05-workflow-cleanup/chat_history/chat04.json`
-- `docs/chat_history/chat05.json` -> `docs/archive/2026-05-workflow-cleanup/chat_history/chat05.json`
-- `docs/scientific-paper-draft.md` -> `docs/archive/2026-05-workflow-cleanup/scientific-paper-draft.md`
-- `docs/c4/wiki-page-2-c4-descriptions-draft.md` -> `docs/archive/2026-05-workflow-cleanup/c4/wiki-page-2-c4-descriptions-draft.md`
+- [`docs/chat_history/chat01.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/chat_history/chat01.json) -> [`docs/archive/2026-05-workflow-cleanup/chat_history/chat01.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/chat_history/chat01.json)
+- [`docs/chat_history/chat02.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/chat_history/chat02.json) -> [`docs/archive/2026-05-workflow-cleanup/chat_history/chat02.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/chat_history/chat02.json)
+- [`docs/chat_history/chat03.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/chat_history/chat03.json) -> [`docs/archive/2026-05-workflow-cleanup/chat_history/chat03.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/chat_history/chat03.json)
+- [`docs/chat_history/chat04.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/chat_history/chat04.json) -> [`docs/archive/2026-05-workflow-cleanup/chat_history/chat04.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/chat_history/chat04.json)
+- [`docs/chat_history/chat05.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/chat_history/chat05.json) -> [`docs/archive/2026-05-workflow-cleanup/chat_history/chat05.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/chat_history/chat05.json)
+- [`docs/scientific-paper-draft.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/scientific-paper-draft.md) -> [`docs/archive/2026-05-workflow-cleanup/scientific-paper-draft.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/scientific-paper-draft.md)
+- [`docs/c4/wiki-page-2-c4-descriptions-draft.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/c4/wiki-page-2-c4-descriptions-draft.md) -> [`docs/archive/2026-05-workflow-cleanup/c4/wiki-page-2-c4-descriptions-draft.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/c4/wiki-page-2-c4-descriptions-draft.md)
 
 ### Method Used
 

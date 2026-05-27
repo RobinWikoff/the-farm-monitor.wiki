@@ -120,20 +120,20 @@ This section maps each Q2 narrative level to the working C4 documentation files 
 
 ### C1 Source
 
-- `docs/c4/c1-system-context.md`
+- [`docs/c4/c1-system-context.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/c4/c1-system-context.md)
 
 ### C2 Source
 
-- `docs/c4/c2-container-diagram.md`
+- [`docs/c4/c2-container-diagram.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/c4/c2-container-diagram.md)
 
 ### C3 Source
 
-- `docs/c4/c3-component-diagram.md`
+- [`docs/c4/c3-component-diagram.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/c4/c3-component-diagram.md)
 
 ### C4 Source
 
-- `docs/c4/c4-code-level-diagram.md`
-- `docs/c4/c4-ui-feature-map.md`
+- [`docs/c4/c4-code-level-diagram.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/c4/c4-code-level-diagram.md)
+- [`docs/c4/c4-ui-feature-map.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/c4/c4-ui-feature-map.md)
 
 ## Required References
 - Diagram or narrative section for each C4 level

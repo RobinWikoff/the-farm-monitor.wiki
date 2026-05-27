@@ -21,6 +21,28 @@ Out of scope for active parity execution:
 3. `Rust-Parity-and-Acceptance-Criteria`.
 4. parity issue and PR chain evidence.
 
+## Priority-Tagged Execution Checklist
+
+Use these tags as the default execution order for Rust parity work.
+
+### [P0] Must-pass for parity closure
+- Controls parity: monitoring mode, temperature type, kitty wind cutoff, runtime/profile context.
+- Section flow parity: kitty summary, temperature, wind, precipitation, AQI, brightness, data sources.
+- Semantic parity: trend deltas, seasonal status logic, kitty comfort logic, AQI interpretation.
+- Chart intent parity: observed vs forecast semantics and legend intent across temperature/wind/precip/AQI/brightness.
+- Required logic invariants listed below are all treated as P0 unless explicitly reclassified.
+
+### [P1] Strongly expected before signoff
+- Section formatting and typography parity.
+- Table and metric presentation parity.
+- Data-source transparency depth and wording quality.
+- Fallback messaging nuance (outage vs budget block vs cooldown).
+
+### [P2] Defer only with explicit approval
+- Visual polish and non-critical interaction details.
+
+Detailed parity matrix and traceability tables remain in [[Rust-Parity-and-Acceptance-Criteria]].
+
 ## Normative UI and Behavior Requirements
 The Rust dashboard must preserve these section contracts in top-to-bottom order:
 1. Sidebar settings: monitoring mode, temperature type, kitty wind cutoff.
@@ -59,7 +81,7 @@ Before parity closure:
 - [[Model-Documentation-Process]]
 
 ## Related Detailed References
-- `docs/feature-requirements.md` (local anchor)
-- `docs/rust-phase-c-ui-parity-checklist.md` (local anchor)
-- `tests/test_core_logic.py`
-- `tests/test_guardrail_config_sanity.py`
+- [`docs/feature-requirements.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/feature-requirements.md) (local anchor)
+- [`docs/rust-phase-c-ui-parity-checklist.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/rust-phase-c-ui-parity-checklist.md) (local anchor)
+- [`tests/test_core_logic.py`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/tests/test_core_logic.py)
+- [`tests/test_guardrail_config_sanity.py`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/tests/test_guardrail_config_sanity.py)

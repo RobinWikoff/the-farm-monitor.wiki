@@ -16,12 +16,12 @@ It consolidates:
 2. `Dashboard-Feature-Requirements-and-Logic`
 3. `Model-Specification`
 4. this wiki page (detailed parity baseline, taxonomy, and traceability)
-5. parity issue chain (#94, #102 to #107) and related PRs (#99, #100, #101, #108+)
-6. `docs/rust-phase-c-ui-parity-checklist.md` (engineering snapshot; merged here for review)
+5. parity issue chain ([#94](https://github.com/RobinWikoff/the-farm-monitor/issues/94), [#102](https://github.com/RobinWikoff/the-farm-monitor/issues/102) to [#107](https://github.com/RobinWikoff/the-farm-monitor/issues/107)) and related PRs ([#99](https://github.com/RobinWikoff/the-farm-monitor/pull/99), [#100](https://github.com/RobinWikoff/the-farm-monitor/pull/100), [#101](https://github.com/RobinWikoff/the-farm-monitor/pull/101), [#108](https://github.com/RobinWikoff/the-farm-monitor/pull/108)+)
+6. [`docs/rust-phase-c-ui-parity-checklist.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/rust-phase-c-ui-parity-checklist.md) (engineering snapshot; merged here for review)
 
 ## Consolidation Note
 This wiki page is the canonical parity reference for reviews and signoff.
-If `docs/rust-phase-c-ui-parity-checklist.md` diverges from this page, update the wiki page first and then reconcile the in-repo checklist.
+If [`docs/rust-phase-c-ui-parity-checklist.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/rust-phase-c-ui-parity-checklist.md) diverges from this page, update the wiki page first and then reconcile the in-repo checklist.
 
 ## Current User Interface Layout and Requirements
 
@@ -75,7 +75,7 @@ This is the required top-to-bottom UI flow for parity reviews.
 
 ## Constraint Taxonomy
 
-### P0 (must pass before #102 close)
+### P0 (must pass before [#102](https://github.com/RobinWikoff/the-farm-monitor/issues/102) close)
 - Control parity: monitoring mode, temperature type, kitty wind cutoff, runtime/profile context.
 - Section flow parity: kitty, temperature, wind, precipitation, AQI, brightness, data sources.
 - Semantic parity: trend deltas, seasonal status logic, kitty comfort logic, AQI interpretation.
@@ -125,24 +125,24 @@ This is the required top-to-bottom UI flow for parity reviews.
 ### Active Parity Chain
 | Scope | Issue | PR Evidence |
 |---|---|---|
-| Phase C umbrella | #94 | #99, #100, #101 |
-| Follow-up parity umbrella | #102 | #108, successors |
-| Shell/layout parity | #103 | #108 |
-| Section formatting parity | #104 | TBD |
-| Chart-like treatment parity | #105 | TBD |
-| Artifact refresh | #106 | TBD |
-| Final signoff and closure | #107 | TBD |
+| Phase C umbrella | [#94](https://github.com/RobinWikoff/the-farm-monitor/issues/94) | [#99](https://github.com/RobinWikoff/the-farm-monitor/pull/99), [#100](https://github.com/RobinWikoff/the-farm-monitor/pull/100), [#101](https://github.com/RobinWikoff/the-farm-monitor/pull/101) |
+| Follow-up parity umbrella | [#102](https://github.com/RobinWikoff/the-farm-monitor/issues/102) | [#108](https://github.com/RobinWikoff/the-farm-monitor/pull/108), successors |
+| Shell/layout parity | [#103](https://github.com/RobinWikoff/the-farm-monitor/issues/103) | [#108](https://github.com/RobinWikoff/the-farm-monitor/pull/108) |
+| Section formatting parity | [#104](https://github.com/RobinWikoff/the-farm-monitor/issues/104) | TBD |
+| Chart-like treatment parity | [#105](https://github.com/RobinWikoff/the-farm-monitor/issues/105) | TBD |
+| Artifact refresh | [#106](https://github.com/RobinWikoff/the-farm-monitor/issues/106) | TBD |
+| Final signoff and closure | [#107](https://github.com/RobinWikoff/the-farm-monitor/issues/107) | TBD |
 
 ### Feature Lineage (selected)
 | Feature | Issue(s) | PR(s) |
 |---|---|---|
-| Real vs Feels Like | #1 | legacy chain |
-| Sunrise/Sunset/Brightness | #2 | #88 |
-| Kitty comfort and wind cutoff | #3, #67 | #61, #87 |
-| Precipitation behavior and visuals | #4, #41, #83 | #42, #84, #85 |
-| Wind analytics and resilience | #25, #32 | #46 + related chain |
-| AQI and pollutants | #7 | #65 |
-| Guardrails and fallback hardening | #22, #30, #34, #44, #45, #50, #52, #55, #57, #58, #66, #70 | #31, #35, #49, #51, #53, #54, #56, #59, #60, #71, #72, #78 |
+| Real vs Feels Like | [#1](https://github.com/RobinWikoff/the-farm-monitor/issues/1) | legacy chain |
+| Sunrise/Sunset/Brightness | [#2](https://github.com/RobinWikoff/the-farm-monitor/issues/2) | [#88](https://github.com/RobinWikoff/the-farm-monitor/pull/88) |
+| Kitty comfort and wind cutoff | [#3](https://github.com/RobinWikoff/the-farm-monitor/issues/3), [#67](https://github.com/RobinWikoff/the-farm-monitor/issues/67) | [#61](https://github.com/RobinWikoff/the-farm-monitor/pull/61), [#87](https://github.com/RobinWikoff/the-farm-monitor/pull/87) |
+| Precipitation behavior and visuals | [#4](https://github.com/RobinWikoff/the-farm-monitor/issues/4), [#41](https://github.com/RobinWikoff/the-farm-monitor/issues/41), [#83](https://github.com/RobinWikoff/the-farm-monitor/issues/83) | [#42](https://github.com/RobinWikoff/the-farm-monitor/pull/42), [#84](https://github.com/RobinWikoff/the-farm-monitor/pull/84), [#85](https://github.com/RobinWikoff/the-farm-monitor/pull/85) |
+| Wind analytics and resilience | [#25](https://github.com/RobinWikoff/the-farm-monitor/issues/25), [#32](https://github.com/RobinWikoff/the-farm-monitor/issues/32) | [#46](https://github.com/RobinWikoff/the-farm-monitor/pull/46) + related chain |
+| AQI and pollutants | [#7](https://github.com/RobinWikoff/the-farm-monitor/issues/7) | [#65](https://github.com/RobinWikoff/the-farm-monitor/pull/65) |
+| Guardrails and fallback hardening | [#22](https://github.com/RobinWikoff/the-farm-monitor/issues/22), [#30](https://github.com/RobinWikoff/the-farm-monitor/issues/30), [#34](https://github.com/RobinWikoff/the-farm-monitor/issues/34), [#44](https://github.com/RobinWikoff/the-farm-monitor/issues/44), [#45](https://github.com/RobinWikoff/the-farm-monitor/issues/45), [#50](https://github.com/RobinWikoff/the-farm-monitor/issues/50), [#52](https://github.com/RobinWikoff/the-farm-monitor/issues/52), [#55](https://github.com/RobinWikoff/the-farm-monitor/issues/55), [#57](https://github.com/RobinWikoff/the-farm-monitor/issues/57), [#58](https://github.com/RobinWikoff/the-farm-monitor/issues/58), [#66](https://github.com/RobinWikoff/the-farm-monitor/issues/66), [#70](https://github.com/RobinWikoff/the-farm-monitor/issues/70) | [#31](https://github.com/RobinWikoff/the-farm-monitor/pull/31), [#35](https://github.com/RobinWikoff/the-farm-monitor/pull/35), [#49](https://github.com/RobinWikoff/the-farm-monitor/pull/49), [#51](https://github.com/RobinWikoff/the-farm-monitor/pull/51), [#53](https://github.com/RobinWikoff/the-farm-monitor/pull/53), [#54](https://github.com/RobinWikoff/the-farm-monitor/pull/54), [#56](https://github.com/RobinWikoff/the-farm-monitor/pull/56), [#59](https://github.com/RobinWikoff/the-farm-monitor/pull/59), [#60](https://github.com/RobinWikoff/the-farm-monitor/pull/60), [#71](https://github.com/RobinWikoff/the-farm-monitor/pull/71), [#72](https://github.com/RobinWikoff/the-farm-monitor/pull/72), [#78](https://github.com/RobinWikoff/the-farm-monitor/pull/78) |
 
 ### Chart and Layout Engineering Lineage (explicit)
 
@@ -150,11 +150,11 @@ This section captures the specific chart and layout engineering work that drove 
 
 | Engineering topic | Evidence issue(s) | Evidence PR(s) | Why it matters for parity |
 |---|---|---|---|
-| Hourly x-axis correctness (no half-hour drift) | #69 | #85 | Enforces clean hourly ticks and label alignment, preventing misleading granularity in precipitation visuals. |
-| Forecast segment continuity with actual data | #69 | #85 | Adds explicit forecast segment and bridge point so forecast bars/lines visually connect to actual at the current-hour transition. |
-| Precipitation "recently" summary correctness | #83 | #84, #85 | Ensures "Rain or Snow Recently?" reflects observed-hours behavior, not only current hour state. |
-| UV/Brightness axis tuning and readability evolution | #2, #89 | #88 | Establishes brightness-section axis treatment as a first-class parity area (including historical scaling discussions). |
-| Rust section-level chart-semantics migration target | #94, #102, #105 | #101, #108 and successors | Keeps observed-vs-forecast semantics, legends, and section hierarchy tied to parity acceptance, not cosmetic similarity alone. |
+| Hourly x-axis correctness (no half-hour drift) | [#69](https://github.com/RobinWikoff/the-farm-monitor/issues/69) | [#85](https://github.com/RobinWikoff/the-farm-monitor/pull/85) | Enforces clean hourly ticks and label alignment, preventing misleading granularity in precipitation visuals. |
+| Forecast segment continuity with actual data | [#69](https://github.com/RobinWikoff/the-farm-monitor/issues/69) | [#85](https://github.com/RobinWikoff/the-farm-monitor/pull/85) | Adds explicit forecast segment and bridge point so forecast bars/lines visually connect to actual at the current-hour transition. |
+| Precipitation "recently" summary correctness | [#83](https://github.com/RobinWikoff/the-farm-monitor/issues/83) | [#84](https://github.com/RobinWikoff/the-farm-monitor/pull/84), [#85](https://github.com/RobinWikoff/the-farm-monitor/pull/85) | Ensures "Rain or Snow Recently?" reflects observed-hours behavior, not only current hour state. |
+| UV/Brightness axis tuning and readability evolution | [#2](https://github.com/RobinWikoff/the-farm-monitor/issues/2), [#89](https://github.com/RobinWikoff/the-farm-monitor/issues/89) | [#88](https://github.com/RobinWikoff/the-farm-monitor/pull/88) | Establishes brightness-section axis treatment as a first-class parity area (including historical scaling discussions). |
+| Rust section-level chart-semantics migration target | [#94](https://github.com/RobinWikoff/the-farm-monitor/issues/94), [#102](https://github.com/RobinWikoff/the-farm-monitor/issues/102), [#105](https://github.com/RobinWikoff/the-farm-monitor/issues/105) | [#101](https://github.com/RobinWikoff/the-farm-monitor/pull/101), [#108](https://github.com/RobinWikoff/the-farm-monitor/pull/108) and successors | Keeps observed-vs-forecast semantics, legends, and section hierarchy tied to parity acceptance, not cosmetic similarity alone. |
 
 #### Practical parity implication
 - Any Rust parity review must verify axis settings, actual-to-forecast transition behavior, and section-level chart semantics as behavior requirements.
@@ -166,11 +166,11 @@ Yes, banners are part of parity. They are treated as decision overlays that sit 
 
 | Banner topic | Evidence issue(s) | Evidence PR(s) | Parity requirement impact |
 |---|---|---|---|
-| Seasonal status banner behavior (success/info/warning wording and threshold logic) | #17 | #24 | Rust parity must preserve branch outcomes and user-facing status intent for warming/cooling modes. |
-| Kitty comfort banner logic | #3 | #61 | Rust parity must preserve overall pass/fail plus per-condition explanation (temp/wind/precip). |
-| Wind cutoff messaging coupling to banner outcomes | #67 | #87 | Banner outcomes must reflect configured wind cutoff and remain consistent with wind metrics. |
-| UV/Brightness summary banner metrics and interpretation | #2, #89 | #88 | Rust parity must preserve banner metric set (Sunrise, Sunset, Daylight Today, Peak UV Index Today) and UV interpretation semantics. |
-| Rust migration parity chain for banner semantics | #94, #102, #104, #105 | #101, #108 and successors | Banner behavior is in scope for parity closeout, not deferred as styling-only work. |
+| Seasonal status banner behavior (success/info/warning wording and threshold logic) | [#17](https://github.com/RobinWikoff/the-farm-monitor/issues/17) | [#24](https://github.com/RobinWikoff/the-farm-monitor/pull/24) | Rust parity must preserve branch outcomes and user-facing status intent for warming/cooling modes. |
+| Kitty comfort banner logic | [#3](https://github.com/RobinWikoff/the-farm-monitor/issues/3) | [#61](https://github.com/RobinWikoff/the-farm-monitor/pull/61) | Rust parity must preserve overall pass/fail plus per-condition explanation (temp/wind/precip). |
+| Wind cutoff messaging coupling to banner outcomes | [#67](https://github.com/RobinWikoff/the-farm-monitor/issues/67) | [#87](https://github.com/RobinWikoff/the-farm-monitor/pull/87) | Banner outcomes must reflect configured wind cutoff and remain consistent with wind metrics. |
+| UV/Brightness summary banner metrics and interpretation | [#2](https://github.com/RobinWikoff/the-farm-monitor/issues/2), [#89](https://github.com/RobinWikoff/the-farm-monitor/issues/89) | [#88](https://github.com/RobinWikoff/the-farm-monitor/pull/88) | Rust parity must preserve banner metric set (Sunrise, Sunset, Daylight Today, Peak UV Index Today) and UV interpretation semantics. |
+| Rust migration parity chain for banner semantics | [#94](https://github.com/RobinWikoff/the-farm-monitor/issues/94), [#102](https://github.com/RobinWikoff/the-farm-monitor/issues/102), [#104](https://github.com/RobinWikoff/the-farm-monitor/issues/104), [#105](https://github.com/RobinWikoff/the-farm-monitor/issues/105) | [#101](https://github.com/RobinWikoff/the-farm-monitor/pull/101), [#108](https://github.com/RobinWikoff/the-farm-monitor/pull/108) and successors | Banner behavior is in scope for parity closeout, not deferred as styling-only work. |
 
 #### Banner capture in this page
 - Constraint taxonomy already includes banner semantics under P0 (seasonal status and kitty comfort logic).
@@ -178,20 +178,20 @@ Yes, banners are part of parity. They are treated as decision overlays that sit 
 - This lineage table adds explicit historical evidence so banner behavior is traceable the same way axis and forecast-bridge work is traceable.
 
 ## Acceptance Gate Wording
-Before closing #102:
-1. Fill parity matrix in `docs/verification/rust-parity-pass-fail-matrix-template.md`.
+Before closing [#102](https://github.com/RobinWikoff/the-farm-monitor/issues/102):
+1. Fill parity matrix in [`docs/verification/rust-parity-pass-fail-matrix-template.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/verification/rust-parity-pass-fail-matrix-template.md).
 2. Every P0 item must be PASS or PASS with approved deviation.
 3. Any deviation must include rationale, approver, and follow-up issue link.
 4. Verification artifacts must include desktop and mobile parity evidence.
-5. Link final evidence in #107 closure summary.
+5. Link final evidence in [#107](https://github.com/RobinWikoff/the-farm-monitor/issues/107) closure summary.
 
 ## Current Status Snapshot
-- Shell/layout parity: in progress via #103 / PR #108.
+- Shell/layout parity: in progress via [#103](https://github.com/RobinWikoff/the-farm-monitor/issues/103) / PR [#108](https://github.com/RobinWikoff/the-farm-monitor/pull/108).
 - Remaining high-priority work: controls parity, kitty/seasonal status parity, chart semantics parity, transparency/fallback messaging parity.
 
 ## Engineering Snapshot from Local Checklist
 
-This section preserves the engineering checklist previously tracked in `docs/rust-phase-c-ui-parity-checklist.md`.
+This section preserves the engineering checklist previously tracked in [`docs/rust-phase-c-ui-parity-checklist.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/rust-phase-c-ui-parity-checklist.md).
 
 ### Section parity snapshot (historical)
 - [x] Temperature Trend section rendered with hourly values.
