@@ -15,6 +15,54 @@ It consolidates:
 3. `docs/verification/rust-main-dashboard-parity-constraints.md`
 4. parity issue chain (#94, #102 to #107) and related PRs (#99, #100, #101, #108+)
 
+## Current User Interface Layout and Requirements
+
+This is the required top-to-bottom UI flow for parity reviews.
+
+### 1) Sidebar: Settings
+- Monitoring Mode selector (Winter (Warming Focus) vs Summer (Cooling Focus)).
+- Temperature Type selector (Feels Like vs Actual).
+- Kitty Wind Cutoff (mph) slider.
+
+### 2) Header and Context
+- Title heading: The Farm: How's the Weather?
+- Location and local time line: Loveland, CO | HH:MM:SS
+- Kitty Comfort Threshold summary banner.
+
+### 3) Temperature and Seasonal Status Section
+- Required content order: summary metrics, seasonal status banner, chart, legend/caption.
+- Required summary metrics: Temp Now, Today's High, Today's Low.
+- Required behavior: Feels Like vs Actual selection must drive metrics and chart values.
+
+### 4) Wind Section
+- Required content order: wind summary banner/metrics, chart, legend/caption.
+- Required metric fields: Wind Speed Now, Wind Direction, Today's Fastest Wind, Today's Strongest Gust.
+- Required behavior: wind cutoff logic must use the sidebar Kitty Wind Cutoff value.
+
+### 5) Precipitation Section (Rain/Snow)
+- Required content order: summary metrics, chart, legend/caption.
+- Required metric fields: Rain or Snow Recently?, Total Accumulation So Far Today, Forecasted Precipitation Now %, Relative Humidity Now %.
+- Required behavior: Recently? must be based on observed-hours logic, not current hour only.
+
+### 6) Air Quality Section
+- Required content order: summary metrics, chart, legend/caption, pollutant breakdown table.
+- Required metric fields: Current AQI, Highest AQI Today, Lowest AQI Today.
+- Required behavior: include AQI interpretation and missing-value semantics for pollutant fields.
+
+### 7) Sunrise / Sunset / Brightness Section
+- Required content order: summary metrics, brightness chart, UV/cloud legend semantics.
+- Required metric fields: Sunrise, Sunset, Daylight Today, Peak UV Index Today.
+
+### 8) Data Sources Section (final section)
+- Required content order: provider/source transparency content with explanatory details.
+- Required behavior: include provider role context, blended-model caveats, and refresh-cadence context.
+
+### Cross-Section Presentation Rule
+- Every chart-driven section must include:
+- a summary banner/metric strip,
+- a primary chart,
+- and explicit legend/caption semantics.
+
 ## Constraint Taxonomy
 
 ### P0 (must pass before #102 close)
