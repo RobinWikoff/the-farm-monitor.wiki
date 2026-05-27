@@ -78,6 +78,15 @@ The following files were archived because they are historical/draft artifacts an
 - [`docs/scientific-paper-draft.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/scientific-paper-draft.md) -> [`docs/archive/2026-05-workflow-cleanup/scientific-paper-draft.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/scientific-paper-draft.md)
 - [`docs/c4/wiki-page-2-c4-descriptions-draft.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/c4/wiki-page-2-c4-descriptions-draft.md) -> [`docs/archive/2026-05-workflow-cleanup/c4/wiki-page-2-c4-descriptions-draft.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/c4/wiki-page-2-c4-descriptions-draft.md)
 
+### Archived Files (2026-05 academic archive pass)
+
+The following files/directories were archived under the Academic Archive policy because they are not part of the active Rust parity implementation working set.
+
+- [`docs/c4/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/c4) -> [`docs/archive/2026-05-academic-archive-pass/c4/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/archive/2026-05-academic-archive-pass/c4)
+- [`docs/uor/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/uor) -> [`docs/archive/2026-05-academic-archive-pass/uor/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/archive/2026-05-academic-archive-pass/uor)
+- [`scripts/c4_docs_workflow.sh`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/scripts/c4_docs_workflow.sh) -> [`scripts/archive/2026-05-academic-archive-pass/c4_docs_workflow.sh`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/scripts/archive/2026-05-academic-archive-pass/c4_docs_workflow.sh)
+- [`scripts/c4_wiki_sync.sh`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/scripts/c4_wiki_sync.sh) -> [`scripts/archive/2026-05-academic-archive-pass/c4_wiki_sync.sh`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/scripts/archive/2026-05-academic-archive-pass/c4_wiki_sync.sh)
+
 ### Method Used
 
 - Retained active workflow files (runtime code, tests, CI workflows, parity docs, C4 source diagrams, and current process docs).

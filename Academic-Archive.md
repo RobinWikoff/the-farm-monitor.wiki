@@ -14,20 +14,20 @@ Use this archive for background, historical framing, and deep architecture narra
 
 ## Archived In-Repo Academic Sources
 C4 source docs:
-- [`docs/c4/README.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/c4/README.md)
-- [`docs/c4/c1-system-context.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/c4/c1-system-context.md)
-- [`docs/c4/c2-container-diagram.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/c4/c2-container-diagram.md)
-- [`docs/c4/c3-component-diagram.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/c4/c3-component-diagram.md)
-- [`docs/c4/c4-code-level-diagram.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/c4/c4-code-level-diagram.md)
-- [`docs/c4/c4-ui-feature-map.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/c4/c4-ui-feature-map.md)
+- [`docs/archive/2026-05-academic-archive-pass/c4/README.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-academic-archive-pass/c4/README.md)
+- [`docs/archive/2026-05-academic-archive-pass/c4/c1-system-context.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-academic-archive-pass/c4/c1-system-context.md)
+- [`docs/archive/2026-05-academic-archive-pass/c4/c2-container-diagram.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-academic-archive-pass/c4/c2-container-diagram.md)
+- [`docs/archive/2026-05-academic-archive-pass/c4/c3-component-diagram.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-academic-archive-pass/c4/c3-component-diagram.md)
+- [`docs/archive/2026-05-academic-archive-pass/c4/c4-code-level-diagram.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-academic-archive-pass/c4/c4-code-level-diagram.md)
+- [`docs/archive/2026-05-academic-archive-pass/c4/c4-ui-feature-map.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-academic-archive-pass/c4/c4-ui-feature-map.md)
 
 UOR research docs:
-- [`docs/uor/adr-0001-uor-backend-integration-mode.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/uor/adr-0001-uor-backend-integration-mode.md)
-- [`docs/uor/issue-9-followup-issues.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/uor/issue-9-followup-issues.md)
-- [`docs/uor/issue-9-uor-evaluation.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/uor/issue-9-uor-evaluation.md)
-- [`docs/uor/UOR_implementation_exploring/post_implementation_system_data_ux_flow.mmd`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/uor/UOR_implementation_exploring/post_implementation_system_data_ux_flow.mmd)
-- [`docs/uor/schemas/uor-prism-request.schema.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/uor/schemas/uor-prism-request.schema.json)
-- [`docs/uor/schemas/uor-prism-response.schema.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/uor/schemas/uor-prism-response.schema.json)
+- [`docs/archive/2026-05-academic-archive-pass/uor/adr-0001-uor-backend-integration-mode.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-academic-archive-pass/uor/adr-0001-uor-backend-integration-mode.md)
+- [`docs/archive/2026-05-academic-archive-pass/uor/issue-9-followup-issues.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-academic-archive-pass/uor/issue-9-followup-issues.md)
+- [`docs/archive/2026-05-academic-archive-pass/uor/issue-9-uor-evaluation.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-academic-archive-pass/uor/issue-9-uor-evaluation.md)
+- [`docs/archive/2026-05-academic-archive-pass/uor/UOR_implementation_exploring/post_implementation_system_data_ux_flow.mmd`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-academic-archive-pass/uor/UOR_implementation_exploring/post_implementation_system_data_ux_flow.mmd)
+- [`docs/archive/2026-05-academic-archive-pass/uor/schemas/uor-prism-request.schema.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-academic-archive-pass/uor/schemas/uor-prism-request.schema.json)
+- [`docs/archive/2026-05-academic-archive-pass/uor/schemas/uor-prism-response.schema.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-academic-archive-pass/uor/schemas/uor-prism-response.schema.json)
 
 ## Archive Policy
 - Archived pages are not required to execute or sign off Rust dashboard parity.
