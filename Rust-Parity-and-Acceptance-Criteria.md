@@ -102,6 +102,22 @@ This section captures the specific chart and layout engineering work that drove 
 - Any Rust parity review must verify axis settings, actual-to-forecast transition behavior, and section-level chart semantics as behavior requirements.
 - A shell-only match is not sufficient when these chart-engineering invariants are missing.
 
+### Banner Logic and Messaging Lineage (explicit)
+
+Yes, banners are part of parity. They are treated as decision overlays that sit on top of chart/metric interpretation, not optional decorative text.
+
+| Banner topic | Evidence issue(s) | Evidence PR(s) | Parity requirement impact |
+|---|---|---|---|
+| Seasonal status banner behavior (success/info/warning wording and threshold logic) | #17 | #24 | Rust parity must preserve branch outcomes and user-facing status intent for warming/cooling modes. |
+| Kitty comfort banner logic | #3 | #61 | Rust parity must preserve overall pass/fail plus per-condition explanation (temp/wind/precip). |
+| Wind cutoff messaging coupling to banner outcomes | #67 | #87 | Banner outcomes must reflect configured wind cutoff and remain consistent with wind metrics. |
+| Rust migration parity chain for banner semantics | #94, #102, #104, #105 | #101, #108 and successors | Banner behavior is in scope for parity closeout, not deferred as styling-only work. |
+
+#### Banner capture in this page
+- Constraint taxonomy already includes banner semantics under P0 (seasonal status and kitty comfort logic).
+- Canonical checklist includes seasonal logic and kitty comfort checks as merge-gating parity items.
+- This lineage table adds explicit historical evidence so banner behavior is traceable the same way axis and forecast-bridge work is traceable.
+
 ## Acceptance Gate Wording
 Before closing #102:
 1. Fill parity matrix in `docs/verification/rust-parity-pass-fail-matrix-template.md`.
