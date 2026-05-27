@@ -14,11 +14,11 @@ This index merges reference/process docs into one wiki-maintained map.
 
 | In-Repo Reference | Wiki Page/Section to Keep in Sync | What Must Be Reflected in Wiki |
 |---|---|---|
-| `docs/feature-requirements.md` | `Model-Architecture-and-Behavior`, `Rust-Parity-and-Acceptance-Criteria` | Behavior rules, section requirements, semantic logic |
+| `docs/feature-requirements.md` | `Dashboard-Feature-Requirements-and-Logic` | Behavior rules, section requirements, semantic logic |
 | `docs/rust-phase-c-ui-parity-checklist.md` | `Rust-Parity-and-Acceptance-Criteria` | Parity checklist status, known deviations, validation gates |
 | `docs/Model_documentation_process.md` | `Model-Documentation-Process` | Wiki workflow, traceability expectations, C4 maintenance steps |
-| `docs/ProcessPreferencesNotes.md` | `Model-Documentation-Process` (Operational Notes section) | Transfer/process SOPs used by maintainers |
-| `docs/ops.md` | `Model-Documentation-Process` (Security & Recovery section) | Secret handling, restore process, branch protection policy |
+| `docs/ProcessPreferencesNotes.md` | `Process-Preferences-and-Issue-SOP` | Transfer/process SOPs used by maintainers |
+| `docs/ops.md` | `Operations-Reference` | Secret handling, restore process, branch protection policy |
 | `docs/c4/*.md` | `Model-Architecture-and-Behavior` | Architecture narrative alignment with C4 source files |
 
 ## Standard Update Workflow

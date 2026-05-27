@@ -185,3 +185,31 @@ Before closing #102:
 ## Current Status Snapshot
 - Shell/layout parity: in progress via #103 / PR #108.
 - Remaining high-priority work: controls parity, kitty/seasonal status parity, chart semantics parity, transparency/fallback messaging parity.
+
+## Engineering Snapshot from Local Checklist
+
+This section preserves the engineering checklist previously tracked in `docs/rust-phase-c-ui-parity-checklist.md`.
+
+### Section parity snapshot (historical)
+- [x] Temperature Trend section rendered with hourly values.
+- [x] Current Conditions section rendered with live-like current metrics.
+- [x] Wind Outlook section rendered with observed/forecast split and trend metrics.
+- [x] Precipitation section rendered with accumulation, probability, humidity, and hourly rows.
+- [x] Air Quality section rendered with current/high/low AQI, interpretation, and pollutant breakdown.
+- [x] Sunrise / Sunset / Brightness section rendered with timing metrics and UV/cloud dual-axis semantics.
+- [x] Data Sources section rendered with source metadata and generated timestamp.
+
+### Behavior parity notes (historical)
+- [x] Observed vs forecast semantics are present for wind and AQI rows.
+- [x] Legend and axis intent is represented for brightness (UV left-axis semantics, cloud right-axis semantics).
+- [x] Hour-level trend/summary metrics are present for wind and AQI.
+
+### Intentional deviations (historical)
+- Rust dashboard uses server-rendered HTML tables and bar indicators rather than embedded Altair charts.
+- Provider data for this migration phase was normalized/mock-backed while live provider parity was staged separately.
+- Visual parity in this phase was behavior-first; exact chart styling and interactions were tracked as follow-up polish.
+
+### Validation gates referenced in the snapshot
+- `cargo fmt --all`
+- `cargo clippy --workspace --all-targets --all-features -- -D warnings`
+- `cargo test --workspace --all-features`

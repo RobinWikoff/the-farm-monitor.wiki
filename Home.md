@@ -14,8 +14,11 @@ Maintenance note: process and reference-doc consolidation now lives in [[Model-D
 ## Quick Links
 - [[Model-Purpose-and-Problem]]
 - [[Model-Architecture-and-Behavior]]
+- [[Dashboard-Feature-Requirements-and-Logic]]
 - [[Model-Validation-and-Evidence]]
 - [[Model-Limitations-and-Risks]]
 - [[Model-Change-Log-and-Traceability]]
 - [[Model-Documentation-Process]]
+- [[Operations-Reference]]
+- [[Process-Preferences-and-Issue-SOP]]
 - [[Rust-Parity-and-Acceptance-Criteria]]
