@@ -29,6 +29,10 @@ UOR research docs:
 - [`docs/archive/2026-05-academic-archive-pass/uor/schemas/uor-prism-request.schema.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-academic-archive-pass/uor/schemas/uor-prism-request.schema.json)
 - [`docs/archive/2026-05-academic-archive-pass/uor/schemas/uor-prism-response.schema.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-academic-archive-pass/uor/schemas/uor-prism-response.schema.json)
 
+Archived helper scripts:
+- [`scripts/archive/2026-05-academic-archive-pass/c4_docs_workflow.sh`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/scripts/archive/2026-05-academic-archive-pass/c4_docs_workflow.sh)
+- [`scripts/archive/2026-05-academic-archive-pass/c4_wiki_sync.sh`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/scripts/archive/2026-05-academic-archive-pass/c4_wiki_sync.sh)
+
 ## Archive Policy
 - Archived pages are not required to execute or sign off Rust dashboard parity.
 - If content from this archive becomes implementation-critical again, promote it back into the active working set and update navigation.

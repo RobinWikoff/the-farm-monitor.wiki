@@ -34,7 +34,7 @@ This index merges reference/process docs into one wiki-maintained map.
 | [`docs/Model_documentation_process.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/Model_documentation_process.md) | `Model-Documentation-Process` | Wiki workflow, traceability expectations, C4 maintenance steps |
 | [`docs/ProcessPreferencesNotes.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/ProcessPreferencesNotes.md) | `Process-Preferences-and-Issue-SOP` | Transfer/process SOPs used by maintainers |
 | [`docs/ops.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/ops.md) | `Operations-Reference` | Secret handling, restore process, branch protection policy |
-| [`docs/c4/*.md`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/c4) | `Academic-Archive` -> `Model-Architecture-and-Behavior` | Architecture narrative alignment with archived C4 source files |
+| [`docs/archive/2026-05-academic-archive-pass/c4/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/archive/2026-05-academic-archive-pass/c4) | `Academic-Archive` -> `Model-Architecture-and-Behavior` | Architecture narrative alignment with archived C4 source files |
 
 ## Standard Update Workflow
 1. Open or update an issue describing documentation impact.
@@ -43,10 +43,13 @@ This index merges reference/process docs into one wiki-maintained map.
 4. Add or refresh validation, risk, and traceability references.
 5. Link issue, PR, and evidence in the change log/traceability page.
 
-## C4 Maintenance Workflow
-- Run: `./scripts/c4_docs_workflow.sh --range HEAD~1..HEAD`
-- If architecture-relevant files changed, update [`docs/c4/*`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/c4) and then sync `Model-Architecture-and-Behavior` under Academic Archive.
-- Promote C4 content back into the active working set only when it is needed for an in-flight implementation/parity decision.
+## Academic Archive Maintenance Workflow
+- C4/UOR source materials are archived in:
+	- [`docs/archive/2026-05-academic-archive-pass/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/archive/2026-05-academic-archive-pass)
+- Legacy C4 helper scripts are archived in:
+	- [`scripts/archive/2026-05-academic-archive-pass/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/scripts/archive/2026-05-academic-archive-pass)
+- If an implementation/parity decision requires archived material, promote only the required files back into the active working set and document that promotion in this page.
+- Keep `Academic-Archive` links and archived source links synchronized after any archive movement.
 
 ## Security & Recovery Notes (Maintainer Summary)
 - Secrets are never committed (`.env`, `.streamlit/secrets.toml`, and other ignored runtime files).
@@ -55,7 +58,8 @@ This index merges reference/process docs into one wiki-maintained map.
 
 ## Review Checklist
 - Core model questions 1-5 remain answered and current.
-- C4 mapping sections are aligned with current implementation.
+- Active working set pages are aligned with the current implementation/parity scope.
+- Academic archive links resolve and point to the current archived locations.
 - Evidence links resolve and are recent.
 - Risks and mitigations have named owners.
 - Change log includes issue, PR, and commit references.
@@ -70,25 +74,25 @@ When any process/reference doc under [`docs/`](https://github.com/RobinWikoff/th
 
 The following files were archived because they are historical/draft artifacts and not part of the active dashboard/runtime workflows.
 
-- [`docs/chat_history/chat01.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/chat_history/chat01.json) -> [`docs/archive/2026-05-workflow-cleanup/chat_history/chat01.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/chat_history/chat01.json)
-- [`docs/chat_history/chat02.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/chat_history/chat02.json) -> [`docs/archive/2026-05-workflow-cleanup/chat_history/chat02.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/chat_history/chat02.json)
-- [`docs/chat_history/chat03.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/chat_history/chat03.json) -> [`docs/archive/2026-05-workflow-cleanup/chat_history/chat03.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/chat_history/chat03.json)
-- [`docs/chat_history/chat04.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/chat_history/chat04.json) -> [`docs/archive/2026-05-workflow-cleanup/chat_history/chat04.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/chat_history/chat04.json)
-- [`docs/chat_history/chat05.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/chat_history/chat05.json) -> [`docs/archive/2026-05-workflow-cleanup/chat_history/chat05.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/chat_history/chat05.json)
-- [`docs/scientific-paper-draft.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/scientific-paper-draft.md) -> [`docs/archive/2026-05-workflow-cleanup/scientific-paper-draft.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/scientific-paper-draft.md)
-- [`docs/c4/wiki-page-2-c4-descriptions-draft.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/c4/wiki-page-2-c4-descriptions-draft.md) -> [`docs/archive/2026-05-workflow-cleanup/c4/wiki-page-2-c4-descriptions-draft.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/c4/wiki-page-2-c4-descriptions-draft.md)
+- `docs/chat_history/chat01.json` -> [`docs/archive/2026-05-workflow-cleanup/chat_history/chat01.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/chat_history/chat01.json)
+- `docs/chat_history/chat02.json` -> [`docs/archive/2026-05-workflow-cleanup/chat_history/chat02.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/chat_history/chat02.json)
+- `docs/chat_history/chat03.json` -> [`docs/archive/2026-05-workflow-cleanup/chat_history/chat03.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/chat_history/chat03.json)
+- `docs/chat_history/chat04.json` -> [`docs/archive/2026-05-workflow-cleanup/chat_history/chat04.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/chat_history/chat04.json)
+- `docs/chat_history/chat05.json` -> [`docs/archive/2026-05-workflow-cleanup/chat_history/chat05.json`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/chat_history/chat05.json)
+- `docs/scientific-paper-draft.md` -> [`docs/archive/2026-05-workflow-cleanup/scientific-paper-draft.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/scientific-paper-draft.md)
+- `docs/c4/wiki-page-2-c4-descriptions-draft.md` -> [`docs/archive/2026-05-workflow-cleanup/c4/wiki-page-2-c4-descriptions-draft.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/archive/2026-05-workflow-cleanup/c4/wiki-page-2-c4-descriptions-draft.md)
 
 ### Archived Files (2026-05 academic archive pass)
 
 The following files/directories were archived under the Academic Archive policy because they are not part of the active Rust parity implementation working set.
 
-- [`docs/c4/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/c4) -> [`docs/archive/2026-05-academic-archive-pass/c4/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/archive/2026-05-academic-archive-pass/c4)
-- [`docs/uor/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/uor) -> [`docs/archive/2026-05-academic-archive-pass/uor/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/archive/2026-05-academic-archive-pass/uor)
-- [`scripts/c4_docs_workflow.sh`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/scripts/c4_docs_workflow.sh) -> [`scripts/archive/2026-05-academic-archive-pass/c4_docs_workflow.sh`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/scripts/archive/2026-05-academic-archive-pass/c4_docs_workflow.sh)
-- [`scripts/c4_wiki_sync.sh`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/scripts/c4_wiki_sync.sh) -> [`scripts/archive/2026-05-academic-archive-pass/c4_wiki_sync.sh`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/scripts/archive/2026-05-academic-archive-pass/c4_wiki_sync.sh)
+- `docs/c4/` -> [`docs/archive/2026-05-academic-archive-pass/c4/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/archive/2026-05-academic-archive-pass/c4)
+- `docs/uor/` -> [`docs/archive/2026-05-academic-archive-pass/uor/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/archive/2026-05-academic-archive-pass/uor)
+- `scripts/c4_docs_workflow.sh` -> [`scripts/archive/2026-05-academic-archive-pass/c4_docs_workflow.sh`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/scripts/archive/2026-05-academic-archive-pass/c4_docs_workflow.sh)
+- `scripts/c4_wiki_sync.sh` -> [`scripts/archive/2026-05-academic-archive-pass/c4_wiki_sync.sh`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/scripts/archive/2026-05-academic-archive-pass/c4_wiki_sync.sh)
 
 ### Method Used
 
-- Retained active workflow files (runtime code, tests, CI workflows, parity docs, C4 source diagrams, and current process docs).
+- Retained active workflow files (runtime code, tests, CI workflows, parity docs, and current process docs).
 - Archived historical/draft materials rather than deleting them.
 - Recorded archive moves here so future contributors can trace where prior materials were moved.
