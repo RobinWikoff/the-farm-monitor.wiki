@@ -16,3 +16,4 @@ Use the sidebar pages for detailed sections and evidence links. Documentation sh
 - [[Model-Limitations-and-Risks]]
 - [[Model-Change-Log-and-Traceability]]
 - [[Model-Documentation-Process]]
+- [[Rust-Parity-and-Acceptance-Criteria]]

@@ -6,3 +6,4 @@
 - [[Model-Limitations-and-Risks|4) Limitations & Risks]]
 - [[Model-Change-Log-and-Traceability|5) Change Log & Traceability]]
 - [[Model-Documentation-Process|Documentation Process]]
+- [[Rust-Parity-and-Acceptance-Criteria|Rust Parity & Acceptance Criteria]]
