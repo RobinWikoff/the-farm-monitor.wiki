@@ -26,6 +26,8 @@ All other model narrative pages currently grouped under `Academic-Archive` are r
 ## UI Review Handoff Standard
 For any change that affects user-visible UI, maintainers must provide an explicit UI review handoff package before requesting signoff.
 
+Maintainer self-verification is mandatory before asking reviewer signoff.
+
 Required handoff content:
 - Review target URL(s) and route(s) (example: Rust dashboard route).
 - Exact run command(s) to launch the UI in local/dev environment.
@@ -33,6 +35,10 @@ Required handoff content:
 - A concise "what changed" list focused on user-visible differences.
 - A "what to verify" checklist for reviewer pass/fail decisions.
 - Any intentional deferred differences that are out of scope for the current issue.
+- Maintainer Evidence Pack:
+	- screenshot(s) from the live route after restart/refresh,
+	- one DOM/content probe (for key selector/text presence),
+	- one visual assertion note (for example: chart bars visibly rendered, not just labels present).
 
 ## Consolidated Reference Index
 
@@ -54,6 +60,7 @@ This index merges reference/process docs into one wiki-maintained map.
 4. Add or refresh validation, risk, and traceability references.
 5. Link issue, PR, and evidence in the change log/traceability page.
 6. If UI changed, include the UI review handoff package in issue/PR comments and summarize it in active parity pages when relevant.
+7. Do not request user UI review until Maintainer Evidence Pack is completed and linked.
 
 ## Academic Archive Maintenance Workflow
 - C4/UOR source materials are archived in:

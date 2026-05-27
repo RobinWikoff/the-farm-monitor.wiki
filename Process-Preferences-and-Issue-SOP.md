@@ -224,6 +224,9 @@ Title: <System Name> Compatibility Evaluation and Plan
 ## SOP: UI Review Handoff Package (Required for UI Changes)
 Post this package in PR or issue comments whenever a change affects user-visible UI.
 
+Gate rule:
+- Before requesting user review, maintainer must complete and include a self-check evidence block confirming the UI is actually visible and changed as intended.
+
 Required fields:
 1. `Review URL(s)`
 - Exact route(s) to open for review.
@@ -242,6 +245,11 @@ Required fields:
 
 6. `Deferred Differences`
 - Any intentional out-of-scope differences still remaining.
+
+7. `Maintainer Self-Check Evidence`
+- Screenshot or captured page evidence from the live route.
+- One command/output proving the expected UI content is served.
+- One short note confirming visual elements are visible (not only present in markup).
 
 Template:
 ```markdown
