@@ -52,6 +52,8 @@ This is the required top-to-bottom UI flow for parity reviews.
 ### 7) Sunrise / Sunset / Brightness Section
 - Required content order: summary metrics, brightness chart, UV/cloud legend semantics.
 - Required metric fields: Sunrise, Sunset, Daylight Today, Peak UV Index Today.
+- Banner has: Sunrise, Sunset, Daylight Today, Peak UV Index Today.
+- Required UV behavior: Peak UV Index Today should include interpretation text and optional peak-hour context when available.
 
 ### 8) Data Sources Section (final section)
 - Required content order: provider/source transparency content with explanatory details.
@@ -159,6 +161,7 @@ Yes, banners are part of parity. They are treated as decision overlays that sit 
 | Seasonal status banner behavior (success/info/warning wording and threshold logic) | #17 | #24 | Rust parity must preserve branch outcomes and user-facing status intent for warming/cooling modes. |
 | Kitty comfort banner logic | #3 | #61 | Rust parity must preserve overall pass/fail plus per-condition explanation (temp/wind/precip). |
 | Wind cutoff messaging coupling to banner outcomes | #67 | #87 | Banner outcomes must reflect configured wind cutoff and remain consistent with wind metrics. |
+| UV/Brightness summary banner metrics and interpretation | #2, #89 | #88 | Rust parity must preserve banner metric set (Sunrise, Sunset, Daylight Today, Peak UV Index Today) and UV interpretation semantics. |
 | Rust migration parity chain for banner semantics | #94, #102, #104, #105 | #101, #108 and successors | Banner behavior is in scope for parity closeout, not deferred as styling-only work. |
 
 #### Banner capture in this page
