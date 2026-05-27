@@ -5,6 +5,11 @@ This page is the primary specification used to complete Rust dashboard parity.
 
 It defines the active model behavior requirements and acceptance gates needed for migration and signoff.
 
+## Operating Mode Standard
+- Active Working Set: this page and linked active pages are the only normative implementation sources for parity execution.
+- Academic Archive: archived pages are reference-only unless promoted.
+- Promotion Rule: if archived material is needed for implementation, promote it first and record the promotion in [[Model-Documentation-Process]].
+
 ## Scope for Active Rust Parity Work
 In scope:
 - User-visible dashboard behavior and section ordering.

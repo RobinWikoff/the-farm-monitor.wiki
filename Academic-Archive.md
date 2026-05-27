@@ -5,6 +5,11 @@ This section archives documentation that is useful for academic/research context
 
 Use this archive for background, historical framing, and deep architecture narratives.
 
+## Operating Mode Standard
+- Active Working Set: parity implementation and signoff happen outside this archive.
+- Academic Archive: content here is reference-only by default.
+- Promotion Rule: any archived content needed for implementation must be explicitly promoted and logged in [[Model-Documentation-Process]] before it is treated as active.
+
 ## Archived Wiki Pages
 - [[Model-Purpose-and-Problem]]
 - [[Model-Architecture-and-Behavior]]

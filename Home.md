@@ -2,6 +2,11 @@
 
 This wiki is organized around active Rust parity delivery.
 
+## Operating Mode Standard
+- Active Working Set: pages used to implement and sign off Rust parity.
+- Academic Archive: reference-only pages and sources not required for current parity execution.
+- Promotion Rule: archived material is used in active implementation only after explicit promotion and documentation in [[Model-Documentation-Process]].
+
 ## Primary Navigation (Active Working Set)
 - [[Model-Specification]]
 - [[Rust-Parity-and-Acceptance-Criteria]]
