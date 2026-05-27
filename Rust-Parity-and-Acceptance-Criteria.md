@@ -86,6 +86,22 @@ It consolidates:
 | AQI and pollutants | #7 | #65 |
 | Guardrails and fallback hardening | #22, #30, #34, #44, #45, #50, #52, #55, #57, #58, #66, #70 | #31, #35, #49, #51, #53, #54, #56, #59, #60, #71, #72, #78 |
 
+### Chart and Layout Engineering Lineage (explicit)
+
+This section captures the specific chart and layout engineering work that drove current parity expectations.
+
+| Engineering topic | Evidence issue(s) | Evidence PR(s) | Why it matters for parity |
+|---|---|---|---|
+| Hourly x-axis correctness (no half-hour drift) | #69 | #85 | Enforces clean hourly ticks and label alignment, preventing misleading granularity in precipitation visuals. |
+| Forecast segment continuity with actual data | #69 | #85 | Adds explicit forecast segment and bridge point so forecast bars/lines visually connect to actual at the current-hour transition. |
+| Precipitation "recently" summary correctness | #83 | #84, #85 | Ensures "Rain or Snow Recently?" reflects observed-hours behavior, not only current hour state. |
+| UV/Brightness axis tuning and readability evolution | #2, #89 | #88 | Establishes brightness-section axis treatment as a first-class parity area (including historical scaling discussions). |
+| Rust section-level chart-semantics migration target | #94, #102, #105 | #101, #108 and successors | Keeps observed-vs-forecast semantics, legends, and section hierarchy tied to parity acceptance, not cosmetic similarity alone. |
+
+#### Practical parity implication
+- Any Rust parity review must verify axis settings, actual-to-forecast transition behavior, and section-level chart semantics as behavior requirements.
+- A shell-only match is not sufficient when these chart-engineering invariants are missing.
+
 ## Acceptance Gate Wording
 Before closing #102:
 1. Fill parity matrix in `docs/verification/rust-parity-pass-fail-matrix-template.md`.
