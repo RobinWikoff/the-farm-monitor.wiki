@@ -1,5 +1,7 @@
 # Model Validation and Evidence
 
+Archive status: Academic Archive (reference-only for current Rust parity work).
+
 ## Core Question 3: How do we know it works?
 Validation should include:
 - Offline performance metrics (accuracy/error/calibration as applicable)

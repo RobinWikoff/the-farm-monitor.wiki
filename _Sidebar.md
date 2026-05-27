@@ -1,12 +1,16 @@
-# Model Docs
+# Model Specification
 - [[Home]]
-- [[Model-Purpose-and-Problem|1) Purpose & Problem]]
-- [[Model-Architecture-and-Behavior|2) Architecture & Behavior]]
-- [[Dashboard-Feature-Requirements-and-Logic|Feature Requirements & Logic]]
-- [[Model-Validation-and-Evidence|3) Validation & Evidence]]
-- [[Model-Limitations-and-Risks|4) Limitations & Risks]]
-- [[Model-Change-Log-and-Traceability|5) Change Log & Traceability]]
-- [[Model-Documentation-Process|Documentation Process]]
-- [[Operations-Reference|Operations Reference]]
-- [[Process-Preferences-and-Issue-SOP|Process Preferences & Issue SOP]]
+- [[Model-Specification|Main Model Specification]]
 - [[Rust-Parity-and-Acceptance-Criteria|Rust Parity & Acceptance Criteria]]
+- [[Dashboard-Feature-Requirements-and-Logic|Feature Requirements & Logic]]
+- [[Operations-Reference|Operations Reference]]
+- [[Model-Documentation-Process|Documentation Process]]
+- [[Process-Preferences-and-Issue-SOP|Process Preferences & Issue SOP]]
+
+# Academic Archive
+- [[Academic-Archive|Archive Index]]
+- [[Model-Purpose-and-Problem|Purpose & Problem (Archived)]]
+- [[Model-Architecture-and-Behavior|Architecture & Behavior (Archived C4)]]
+- [[Model-Validation-and-Evidence|Validation & Evidence (Archived)]]
+- [[Model-Limitations-and-Risks|Limitations & Risks (Archived)]]
+- [[Model-Change-Log-and-Traceability|Change Log & Traceability (Archived)]]

@@ -3,6 +3,16 @@
 ## Purpose
 Keep model documentation current, reviewable, and auditable, with the wiki as the primary documentation surface.
 
+## Active Working Set Policy
+For active Rust parity delivery, treat these pages as implementation-critical:
+- `Model-Specification`
+- `Rust-Parity-and-Acceptance-Criteria`
+- `Dashboard-Feature-Requirements-and-Logic`
+- `Operations-Reference`
+- `Process-Preferences-and-Issue-SOP`
+
+All other model narrative pages currently grouped under `Academic-Archive` are reference-only unless explicitly promoted back into the active set.
+
 ## Canonical Documentation Policy
 - The wiki is the canonical narrative location for model behavior, parity criteria, and governance process.
 - In-repo docs can exist for engineering workflows, but wiki pages must contain an equivalent summary and reference index.
@@ -19,7 +29,7 @@ This index merges reference/process docs into one wiki-maintained map.
 | `docs/Model_documentation_process.md` | `Model-Documentation-Process` | Wiki workflow, traceability expectations, C4 maintenance steps |
 | `docs/ProcessPreferencesNotes.md` | `Process-Preferences-and-Issue-SOP` | Transfer/process SOPs used by maintainers |
 | `docs/ops.md` | `Operations-Reference` | Secret handling, restore process, branch protection policy |
-| `docs/c4/*.md` | `Model-Architecture-and-Behavior` | Architecture narrative alignment with C4 source files |
+| `docs/c4/*.md` | `Academic-Archive` -> `Model-Architecture-and-Behavior` | Architecture narrative alignment with archived C4 source files |
 
 ## Standard Update Workflow
 1. Open or update an issue describing documentation impact.
@@ -30,8 +40,8 @@ This index merges reference/process docs into one wiki-maintained map.
 
 ## C4 Maintenance Workflow
 - Run: `./scripts/c4_docs_workflow.sh --range HEAD~1..HEAD`
-- If architecture-relevant files changed, update `docs/c4/*` and then sync the corresponding wiki architecture narrative.
-- Keep C4 narrative mappings in `Model-Architecture-and-Behavior` aligned to the latest source docs.
+- If architecture-relevant files changed, update `docs/c4/*` and then sync `Model-Architecture-and-Behavior` under Academic Archive.
+- Promote C4 content back into the active working set only when it is needed for an in-flight implementation/parity decision.
 
 ## Security & Recovery Notes (Maintainer Summary)
 - Secrets are never committed (`.env`, `.streamlit/secrets.toml`, and other ignored runtime files).

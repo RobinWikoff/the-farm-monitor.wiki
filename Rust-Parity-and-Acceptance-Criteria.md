@@ -3,6 +3,8 @@
 ## Purpose
 This page defines the canonical parity baseline for Rust dashboard migration and closeout.
 
+Primary model-spec source for active work: [[Model-Specification]].
+
 It consolidates:
 - feature requirements,
 - parity constraints,
@@ -11,10 +13,11 @@ It consolidates:
 
 ## Source of Truth Order
 1. `app.py` user-visible behavior
-2. `docs/feature-requirements.md`
-3. this wiki page (consolidated parity baseline and acceptance criteria)
-4. parity issue chain (#94, #102 to #107) and related PRs (#99, #100, #101, #108+)
-5. `docs/rust-phase-c-ui-parity-checklist.md` (engineering snapshot; merged here for review)
+2. `Dashboard-Feature-Requirements-and-Logic`
+3. `Model-Specification`
+4. this wiki page (detailed parity baseline, taxonomy, and traceability)
+5. parity issue chain (#94, #102 to #107) and related PRs (#99, #100, #101, #108+)
+6. `docs/rust-phase-c-ui-parity-checklist.md` (engineering snapshot; merged here for review)
 
 ## Consolidation Note
 This wiki page is the canonical parity reference for reviews and signoff.

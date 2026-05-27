@@ -1,0 +1,34 @@
+# Academic Archive
+
+## Purpose
+This section archives documentation that is useful for academic/research context but not required for active Rust parity execution.
+
+Use this archive for background, historical framing, and deep architecture narratives.
+
+## Archived Wiki Pages
+- [[Model-Purpose-and-Problem]]
+- [[Model-Architecture-and-Behavior]]
+- [[Model-Validation-and-Evidence]]
+- [[Model-Limitations-and-Risks]]
+- [[Model-Change-Log-and-Traceability]]
+
+## Archived In-Repo Academic Sources
+C4 source docs:
+- `docs/c4/README.md`
+- `docs/c4/c1-system-context.md`
+- `docs/c4/c2-container-diagram.md`
+- `docs/c4/c3-component-diagram.md`
+- `docs/c4/c4-code-level-diagram.md`
+- `docs/c4/c4-ui-feature-map.md`
+
+UOR research docs:
+- `docs/uor/adr-0001-uor-backend-integration-mode.md`
+- `docs/uor/issue-9-followup-issues.md`
+- `docs/uor/issue-9-uor-evaluation.md`
+- `docs/uor/UOR_implementation_exploring/post_implementation_system_data_ux_flow.mmd`
+- `docs/uor/schemas/uor-prism-request.schema.json`
+- `docs/uor/schemas/uor-prism-response.schema.json`
+
+## Archive Policy
+- Archived pages are not required to execute or sign off Rust dashboard parity.
+- If content from this archive becomes implementation-critical again, promote it back into the active working set and update navigation.

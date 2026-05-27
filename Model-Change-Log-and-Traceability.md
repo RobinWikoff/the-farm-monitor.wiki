@@ -1,5 +1,7 @@
 # Model Change Log and Traceability
 
+Archive status: Academic Archive (reference-only for current Rust parity work).
+
 ## Core Question 5: How is change tracked and governed?
 Use this page as the index for model lifecycle changes.
 

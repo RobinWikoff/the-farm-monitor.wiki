@@ -1,5 +1,7 @@
 # Model Limitations and Risks
 
+Archive status: Academic Archive (reference-only for current Rust parity work).
+
 ## Core Question 4: Where can it fail and what are the risks?
 Potential limitations/risk areas:
 - Data quality drift or missing sensor inputs

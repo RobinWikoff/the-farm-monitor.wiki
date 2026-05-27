@@ -1,5 +1,7 @@
 # Model Purpose and Problem
 
+Archive status: Academic Archive (reference-only for current Rust parity work).
+
 ## Core Question 1: What problem is the model solving?
 We at The Farm want to have information that is accurate and specific to our location and microclimate. We want to use this information to make decisions about farm management like "is the weather nice enough for the cats to be outdoor in their pen?"
 Standard weather data solutions like weather.com do not show historical data, they are not for my precise location, and don't include options for custom thresholds, inferences, or alerts.

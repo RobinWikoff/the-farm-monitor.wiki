@@ -1,5 +1,7 @@
 # Model Architecture and Behavior
 
+Archive status: Academic Archive (reference-only for current Rust parity work).
+
 ## Core Question 2: How does the model work?
 Document model behavior using a **C4 narrative mapping**:
 - **Context (C1):** external users/systems interacting with Farm Monitor
