@@ -48,3 +48,23 @@ This index merges reference/process docs into one wiki-maintained map.
 
 ## Maintenance Rule
 When any process/reference doc under `docs/` is updated, this wiki page must be reviewed and updated if the change affects behavior, governance, or maintenance workflow.
+
+## Notes on Methods
+
+### Archived Files (2026-05 workflow cleanup)
+
+The following files were archived because they are historical/draft artifacts and not part of the active dashboard/runtime workflows.
+
+- `docs/chat_history/chat01.json` -> `docs/archive/2026-05-workflow-cleanup/chat_history/chat01.json`
+- `docs/chat_history/chat02.json` -> `docs/archive/2026-05-workflow-cleanup/chat_history/chat02.json`
+- `docs/chat_history/chat03.json` -> `docs/archive/2026-05-workflow-cleanup/chat_history/chat03.json`
+- `docs/chat_history/chat04.json` -> `docs/archive/2026-05-workflow-cleanup/chat_history/chat04.json`
+- `docs/chat_history/chat05.json` -> `docs/archive/2026-05-workflow-cleanup/chat_history/chat05.json`
+- `docs/scientific-paper-draft.md` -> `docs/archive/2026-05-workflow-cleanup/scientific-paper-draft.md`
+- `docs/c4/wiki-page-2-c4-descriptions-draft.md` -> `docs/archive/2026-05-workflow-cleanup/c4/wiki-page-2-c4-descriptions-draft.md`
+
+### Method Used
+
+- Retained active workflow files (runtime code, tests, CI workflows, parity docs, C4 source diagrams, and current process docs).
+- Archived historical/draft materials rather than deleting them.
+- Recorded archive moves here so future contributors can trace where prior materials were moved.
