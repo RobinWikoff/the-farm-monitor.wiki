@@ -23,6 +23,17 @@ All other model narrative pages currently grouped under `Academic-Archive` are r
 - In tables like Active Parity Chain, Feature Lineage, and evidence maps, every resolvable issue/PR reference should be a direct link.
 - For in-repo source file references, prefer direct links to the canonical repository path.
 
+## UI Review Handoff Standard
+For any change that affects user-visible UI, maintainers must provide an explicit UI review handoff package before requesting signoff.
+
+Required handoff content:
+- Review target URL(s) and route(s) (example: Rust dashboard route).
+- Exact run command(s) to launch the UI in local/dev environment.
+- Branch/PR/issue references tied to the UI change.
+- A concise "what changed" list focused on user-visible differences.
+- A "what to verify" checklist for reviewer pass/fail decisions.
+- Any intentional deferred differences that are out of scope for the current issue.
+
 ## Consolidated Reference Index
 
 This index merges reference/process docs into one wiki-maintained map.
@@ -42,6 +53,7 @@ This index merges reference/process docs into one wiki-maintained map.
 3. Sync any changed source docs into the corresponding wiki section listed in the index above.
 4. Add or refresh validation, risk, and traceability references.
 5. Link issue, PR, and evidence in the change log/traceability page.
+6. If UI changed, include the UI review handoff package in issue/PR comments and summarize it in active parity pages when relevant.
 
 ## Academic Archive Maintenance Workflow
 - C4/UOR source materials are archived in:
@@ -64,6 +76,7 @@ This index merges reference/process docs into one wiki-maintained map.
 - Risks and mitigations have named owners.
 - Change log includes issue, PR, and commit references.
 - Reference index entries above still point to the correct wiki sections.
+- UI-impacting changes include a complete UI review handoff package with runnable review instructions.
 
 ## Maintenance Rule
 When any process/reference doc under [`docs/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs) is updated, this wiki page must be reviewed and updated if the change affects behavior, governance, or maintenance workflow.

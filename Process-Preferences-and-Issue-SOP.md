@@ -218,7 +218,53 @@ Title: <System Name> Compatibility Evaluation and Plan
 ```
 6. Commit with descriptive message and issue reference.
 7. Push and open PR against `main`.
-8. Merge only after CI checks pass.
+8. For UI-impacting work, publish a UI Review Handoff package (required, format below).
+9. Merge only after CI checks pass.
+
+## SOP: UI Review Handoff Package (Required for UI Changes)
+Post this package in PR or issue comments whenever a change affects user-visible UI.
+
+Required fields:
+1. `Review URL(s)`
+- Exact route(s) to open for review.
+
+2. `Run Command(s)`
+- Copy/paste command(s) to start the relevant UI surface.
+
+3. `Scope References`
+- Issue and PR links for the change under review.
+
+4. `What Changed`
+- Short bullet list of user-visible UI changes (no internal refactor detail).
+
+5. `Review Checklist`
+- Concrete pass/fail checks reviewer can execute quickly.
+
+6. `Deferred Differences`
+- Any intentional out-of-scope differences still remaining.
+
+Template:
+```markdown
+## UI Review Handoff
+### Review URL(s)
+- <url>
+
+### Run Command(s)
+- <command>
+
+### Scope References
+- Issue: <link>
+- PR: <link>
+
+### What Changed
+- <user-visible change>
+
+### Review Checklist
+- [ ] <check>
+
+### Deferred Differences
+- <intentional gap>
+```
 
 ## Notes
 - For UOR-specific evaluation patterns, use the docs under [`docs/archive/2026-05-academic-archive-pass/uor/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/archive/2026-05-academic-archive-pass/uor) as engineering source material and summarize approved outcomes in wiki pages.
