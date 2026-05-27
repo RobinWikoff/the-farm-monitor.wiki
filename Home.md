@@ -9,6 +9,8 @@ This wiki provides baseline model documentation for Farm Monitor and answers fiv
 
 Use the sidebar pages for detailed sections and evidence links. Documentation should map narrative text to **C4-style architecture views** and to **traceability artifacts** (GitHub issues, pull requests, and commits).
 
+Maintenance note: process and reference-doc consolidation now lives in [[Model-Documentation-Process]]. Update that page whenever `docs/` process/reference files change.
+
 ## Quick Links
 - [[Model-Purpose-and-Problem]]
 - [[Model-Architecture-and-Behavior]]

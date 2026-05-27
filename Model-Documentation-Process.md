@@ -1,18 +1,50 @@
 # Model Documentation Process
 
 ## Purpose
-Keep model documentation current, reviewable, and auditable.
+Keep model documentation current, reviewable, and auditable, with the wiki as the primary documentation surface.
 
-## Update Workflow
-1. Open/update issue describing doc impact.
-2. Edit affected wiki pages (including C4 narrative mappings).
-3. Add or refresh validation/risk/traceability references.
-4. Submit PR linking issues, commits, and evidence.
-5. Complete reviewer checklist before merge.
+## Canonical Documentation Policy
+- The wiki is the canonical narrative location for model behavior, parity criteria, and governance process.
+- In-repo docs can exist for engineering workflows, but wiki pages must contain an equivalent summary and reference index.
+- If a source doc changes model behavior/process expectations, update the linked wiki section in the same change window.
+
+## Consolidated Reference Index
+
+This index merges reference/process docs into one wiki-maintained map.
+
+| In-Repo Reference | Wiki Page/Section to Keep in Sync | What Must Be Reflected in Wiki |
+|---|---|---|
+| `docs/feature-requirements.md` | `Model-Architecture-and-Behavior`, `Rust-Parity-and-Acceptance-Criteria` | Behavior rules, section requirements, semantic logic |
+| `docs/rust-phase-c-ui-parity-checklist.md` | `Rust-Parity-and-Acceptance-Criteria` | Parity checklist status, known deviations, validation gates |
+| `docs/Model_documentation_process.md` | `Model-Documentation-Process` | Wiki workflow, traceability expectations, C4 maintenance steps |
+| `docs/ProcessPreferencesNotes.md` | `Model-Documentation-Process` (Operational Notes section) | Transfer/process SOPs used by maintainers |
+| `docs/ops.md` | `Model-Documentation-Process` (Security & Recovery section) | Secret handling, restore process, branch protection policy |
+| `docs/c4/*.md` | `Model-Architecture-and-Behavior` | Architecture narrative alignment with C4 source files |
+
+## Standard Update Workflow
+1. Open or update an issue describing documentation impact.
+2. Update affected wiki pages first (or in the same commit set as code changes).
+3. Sync any changed source docs into the corresponding wiki section listed in the index above.
+4. Add or refresh validation, risk, and traceability references.
+5. Link issue, PR, and evidence in the change log/traceability page.
+
+## C4 Maintenance Workflow
+- Run: `./scripts/c4_docs_workflow.sh --range HEAD~1..HEAD`
+- If architecture-relevant files changed, update `docs/c4/*` and then sync the corresponding wiki architecture narrative.
+- Keep C4 narrative mappings in `Model-Architecture-and-Behavior` aligned to the latest source docs.
+
+## Security & Recovery Notes (Maintainer Summary)
+- Secrets are never committed (`.env`, `.streamlit/secrets.toml`, and other ignored runtime files).
+- Recovery baseline is: re-clone repo, rebuild environment, restore secrets, reconnect deployment.
+- Branch protection and Actions approval gates are part of documentation governance because they protect evidence integrity.
 
 ## Review Checklist
-- Core questions 1-5 remain answered and current.
+- Core model questions 1-5 remain answered and current.
 - C4 mapping sections are aligned with current implementation.
 - Evidence links resolve and are recent.
 - Risks and mitigations have named owners.
-- Change log includes version, issue, PR, and commit references.
+- Change log includes issue, PR, and commit references.
+- Reference index entries above still point to the correct wiki sections.
+
+## Maintenance Rule
+When any process/reference doc under `docs/` is updated, this wiki page must be reviewed and updated if the change affects behavior, governance, or maintenance workflow.

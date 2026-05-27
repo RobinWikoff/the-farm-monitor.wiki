@@ -12,8 +12,13 @@ It consolidates:
 ## Source of Truth Order
 1. `app.py` user-visible behavior
 2. `docs/feature-requirements.md`
-3. `docs/verification/rust-main-dashboard-parity-constraints.md`
+3. this wiki page (consolidated parity baseline and acceptance criteria)
 4. parity issue chain (#94, #102 to #107) and related PRs (#99, #100, #101, #108+)
+5. `docs/rust-phase-c-ui-parity-checklist.md` (engineering snapshot; merged here for review)
+
+## Consolidation Note
+This wiki page is the canonical parity reference for reviews and signoff.
+If `docs/rust-phase-c-ui-parity-checklist.md` diverges from this page, update the wiki page first and then reconcile the in-repo checklist.
 
 ## Current User Interface Layout and Requirements
 
