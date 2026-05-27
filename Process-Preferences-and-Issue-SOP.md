@@ -221,4 +221,4 @@ Title: <System Name> Compatibility Evaluation and Plan
 8. Merge only after CI checks pass.
 
 ## Notes
-- For UOR-specific evaluation patterns, use the docs under [`docs/uor/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/uor) as engineering source material and summarize approved outcomes in wiki pages.
+- For UOR-specific evaluation patterns, use the docs under [`docs/archive/2026-05-academic-archive-pass/uor/`](https://github.com/RobinWikoff/the-farm-monitor/tree/main/docs/archive/2026-05-academic-archive-pass/uor) as engineering source material and summarize approved outcomes in wiki pages.
