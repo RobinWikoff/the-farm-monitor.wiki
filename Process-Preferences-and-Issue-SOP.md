@@ -251,6 +251,10 @@ Required fields:
 - One command/output proving the expected UI content is served.
 - One short note confirming visual elements are visible (not only present in markup).
 
+8. `Maintainer Final Gate Statement`
+- Required literal line before requesting user review: `OK everything is good for UI review.`
+- May only be used after maintainer confirms no unresolved P0/P1 parity gaps for the scoped issue.
+
 Template:
 ```markdown
 ## UI Review Handoff
@@ -272,6 +276,14 @@ Template:
 
 ### Deferred Differences
 - <intentional gap>
+
+### Maintainer Self-Check Evidence
+- <screenshot/link>
+- <dom/content probe>
+- <visual assertion>
+
+### Maintainer Final Gate Statement
+- OK everything is good for UI review.
 ```
 
 ## Notes

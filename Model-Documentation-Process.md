@@ -39,6 +39,9 @@ Required handoff content:
 	- screenshot(s) from the live route after restart/refresh,
 	- one DOM/content probe (for key selector/text presence),
 	- one visual assertion note (for example: chart bars visibly rendered, not just labels present).
+- Maintainer Final Gate Statement:
+	- Explicit statement: "OK everything is good for UI review." 
+	- This statement is allowed only after the maintainer confirms no unresolved P0/P1 parity gaps for the scoped issue.
 
 ## Consolidated Reference Index
 
@@ -61,6 +64,7 @@ This index merges reference/process docs into one wiki-maintained map.
 5. Link issue, PR, and evidence in the change log/traceability page.
 6. If UI changed, include the UI review handoff package in issue/PR comments and summarize it in active parity pages when relevant.
 7. Do not request user UI review until Maintainer Evidence Pack is completed and linked.
+8. Do not request user UI review until the Maintainer Final Gate Statement is included.
 
 ## Academic Archive Maintenance Workflow
 - C4/UOR source materials are archived in:

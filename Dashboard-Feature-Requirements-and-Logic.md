@@ -94,6 +94,17 @@ Logic:
 - Overrides current hour with live value.
 - Shows Now, High, Low, and one-hour trend delta.
 
+### 7a) Settings presentation and interaction parity
+
+Requirements:
+- Settings controls must be visually unobtrusive and not dominate the top content region.
+- Controls must remain accessible on desktop and mobile.
+
+Logic:
+- Monitoring Mode changes seasonal-status behavior and threshold evaluation.
+- Temperature Type changes dependent metrics and chart series values.
+- Kitty Wind Cutoff changes wind-based kitty comfort decisions.
+
 ### 8) Seasonal status banner
 
 Requirements:
@@ -129,7 +140,7 @@ Requirements:
 Logic:
 - Displays current wind speed/direction, fastest wind, strongest gust.
 - Computes one-hour delta where prior data exists.
-- Renders actual vs forecast wind chart, gust overlay, and optional historical wind band.
+- Renders actual vs forecast wind chart using line semantics (solid actual, dashed forecast), gust overlay, and optional historical wind band.
 
 ### 11) Precipitation section
 
@@ -138,7 +149,7 @@ Requirements:
 
 Logic:
 - Displays recent rain/snow status, total accumulation today, current precip probability, humidity.
-- Renders hourly actual precipitation chart.
+- Renders hourly precipitation trend with production-like line semantics and forecast styling.
 
 ### 12) Air quality section
 
@@ -148,8 +159,16 @@ Requirements:
 Logic:
 - Interprets AQI categories from Good to Hazardous.
 - Displays current/high/low AQI and relevant hours.
-- Renders observed vs forecast AQI chart.
+- Renders observed vs forecast AQI chart with line semantics and clear observed/forecast styling.
 - Shows pollutant table and marks missing values as not reported by source.
+
+### 12a) Single-column section flow parity
+
+Requirements:
+- Dashboard sections must be stacked vertically in a single column on desktop and mobile parity surfaces.
+
+Logic:
+- Section cards should not be shown side-by-side for parity signoff.
 
 ### 13) Data source transparency panel
 
