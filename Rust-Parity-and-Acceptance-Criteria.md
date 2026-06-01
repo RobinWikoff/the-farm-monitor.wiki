@@ -16,7 +16,7 @@ It consolidates:
 2. `Dashboard-Feature-Requirements-and-Logic`
 3. `Model-Specification`
 4. this wiki page (detailed parity baseline, taxonomy, and traceability)
-5. parity issue chain ([#94](https://github.com/RobinWikoff/the-farm-monitor/issues/94), [#102](https://github.com/RobinWikoff/the-farm-monitor/issues/102) to [#107](https://github.com/RobinWikoff/the-farm-monitor/issues/107)) and related PRs ([#99](https://github.com/RobinWikoff/the-farm-monitor/pull/99), [#100](https://github.com/RobinWikoff/the-farm-monitor/pull/100), [#101](https://github.com/RobinWikoff/the-farm-monitor/pull/101), [#112](https://github.com/RobinWikoff/the-farm-monitor/pull/112), [#116](https://github.com/RobinWikoff/the-farm-monitor/pull/116), [#117](https://github.com/RobinWikoff/the-farm-monitor/pull/117); [#108](https://github.com/RobinWikoff/the-farm-monitor/pull/108) retained as superseded/stale traceability context)
+5. parity issue chain ([#94](https://github.com/RobinWikoff/the-farm-monitor/issues/94), [#102](https://github.com/RobinWikoff/the-farm-monitor/issues/102), [#103](https://github.com/RobinWikoff/the-farm-monitor/issues/103), [#104](https://github.com/RobinWikoff/the-farm-monitor/issues/104), [#105](https://github.com/RobinWikoff/the-farm-monitor/issues/105), [#120](https://github.com/RobinWikoff/the-farm-monitor/issues/120), [#106](https://github.com/RobinWikoff/the-farm-monitor/issues/106), [#107](https://github.com/RobinWikoff/the-farm-monitor/issues/107)) and related PRs ([#99](https://github.com/RobinWikoff/the-farm-monitor/pull/99), [#100](https://github.com/RobinWikoff/the-farm-monitor/pull/100), [#101](https://github.com/RobinWikoff/the-farm-monitor/pull/101), [#112](https://github.com/RobinWikoff/the-farm-monitor/pull/112), [#116](https://github.com/RobinWikoff/the-farm-monitor/pull/116), [#117](https://github.com/RobinWikoff/the-farm-monitor/pull/117); [#108](https://github.com/RobinWikoff/the-farm-monitor/pull/108) retained as superseded/stale traceability context)
 6. [`docs/rust-phase-c-ui-parity-checklist.md`](https://github.com/RobinWikoff/the-farm-monitor/blob/main/docs/rust-phase-c-ui-parity-checklist.md) (engineering snapshot; merged here for review)
 
 ## Consolidation Note
@@ -27,10 +27,12 @@ If [`docs/rust-phase-c-ui-parity-checklist.md`](https://github.com/RobinWikoff/t
 
 This is the required top-to-bottom UI flow for parity reviews.
 
-### 1) Sidebar: Settings
+### 1) Settings Controls (Unobtrusive)
 - Monitoring Mode selector (Winter (Warming Focus) vs Summer (Cooling Focus)).
 - Temperature Type selector (Feels Like vs Actual).
-- Kitty Wind Cutoff (mph) slider.
+- Kitty Wind Cutoff (mph) control.
+- Presentation requirement: controls must be visually unobtrusive and not dominate the top of the page.
+- Behavior requirement: all three controls must be functional and update dependent metrics/status/chart outputs.
 
 ### 2) Header and Context
 - Title heading: The Farm: How's the Weather?
@@ -73,6 +75,18 @@ This is the required top-to-bottom UI flow for parity reviews.
 - a primary chart,
 - and explicit legend/caption semantics.
 
+### Single-Column Layout Rule
+- Section cards must remain stacked as a single vertical column on desktop and mobile.
+- Side-by-side section cards are not allowed for parity signoff.
+
+### Chart Mark Parity Rule
+- Rust charts must replicate production mark intent (line and area semantics), not only placeholder bar blocks.
+- Required minimum semantics:
+- Actual segment visually distinct from forecast segment (solid vs dashed).
+- Current-hour marker and key high/low or peak callouts where production provides them.
+- Wind gust overlay retained as a distinct visual layer.
+- Brightness section keeps UV line plus cloud area with independent dual-axis semantics.
+
 ## Constraint Taxonomy
 
 ### P0 (must pass before [#102](https://github.com/RobinWikoff/the-farm-monitor/issues/102) close)
@@ -97,6 +111,8 @@ This is the required top-to-bottom UI flow for parity reviews.
 - [ ] Feels Like vs Actual control equivalent exists.
 - [ ] Kitty wind cutoff control equivalent exists.
 - [ ] Runtime/profile context line equivalent exists.
+- [ ] Settings controls are unobtrusive and not a dominant hero-level block.
+- [ ] Settings controls are interactive and update dependent outputs without code edits.
 
 ### Temperature and Seasonal Logic
 - [ ] Feels Like/Actual switch drives metrics and chart.
@@ -114,6 +130,7 @@ This is the required top-to-bottom UI flow for parity reviews.
 - [ ] Precip: recently boolean uses observed hours + total + now probability/humidity + chart intent.
 - [ ] AQI: current/high/low + interpretation + chart intent + pollutant missing-value semantics.
 - [ ] Brightness: sunrise/sunset/daylight deltas + peak UV interpretation + UV/cloud dual-axis intent.
+- [ ] Wind/AQI/Precip/Brightness use production-like line/area mark semantics with actual-vs-forecast distinction.
 
 ### Transparency and Reliability
 - [ ] Data-source panel explains provider roles and blended-model caveats.
@@ -130,6 +147,8 @@ This is the required top-to-bottom UI flow for parity reviews.
 | Shell/layout parity (closed) | [#103](https://github.com/RobinWikoff/the-farm-monitor/issues/103) | [#112](https://github.com/RobinWikoff/the-farm-monitor/pull/112) (supersedes [#108](https://github.com/RobinWikoff/the-farm-monitor/pull/108)) |
 | Section formatting parity (closed) | [#104](https://github.com/RobinWikoff/the-farm-monitor/issues/104) | [#116](https://github.com/RobinWikoff/the-farm-monitor/pull/116) |
 | Chart-like treatment parity (closed) | [#105](https://github.com/RobinWikoff/the-farm-monitor/issues/105) | [#117](https://github.com/RobinWikoff/the-farm-monitor/pull/117) |
+| Production chart-mark + settings parity hardening (closed) | [#120](https://github.com/RobinWikoff/the-farm-monitor/issues/120) | [#121](https://github.com/RobinWikoff/the-farm-monitor/pull/121) |
+| Chart parity UX fidelity follow-up (active) | [#122](https://github.com/RobinWikoff/the-farm-monitor/issues/122) | TBD |
 | Artifact refresh | [#106](https://github.com/RobinWikoff/the-farm-monitor/issues/106) | TBD |
 | Final signoff and closure | [#107](https://github.com/RobinWikoff/the-farm-monitor/issues/107) | TBD |
 
@@ -189,7 +208,7 @@ Before closing [#102](https://github.com/RobinWikoff/the-farm-monitor/issues/102
 - Shell/layout parity: closed (issue [#103](https://github.com/RobinWikoff/the-farm-monitor/issues/103)); delivered through merged parity work ([#112](https://github.com/RobinWikoff/the-farm-monitor/pull/112)).
 - Section formatting parity: closed (issue [#104](https://github.com/RobinWikoff/the-farm-monitor/issues/104)) via [#116](https://github.com/RobinWikoff/the-farm-monitor/pull/116).
 - Chart-like treatment parity: closed (issue [#105](https://github.com/RobinWikoff/the-farm-monitor/issues/105)) via [#117](https://github.com/RobinWikoff/the-farm-monitor/pull/117).
-- Remaining high-priority work: [#106](https://github.com/RobinWikoff/the-farm-monitor/issues/106) and [#107](https://github.com/RobinWikoff/the-farm-monitor/issues/107) under umbrella [#102](https://github.com/RobinWikoff/the-farm-monitor/issues/102).
+- Remaining high-priority work: [#122](https://github.com/RobinWikoff/the-farm-monitor/issues/122), then [#106](https://github.com/RobinWikoff/the-farm-monitor/issues/106) and [#107](https://github.com/RobinWikoff/the-farm-monitor/issues/107) under umbrella [#102](https://github.com/RobinWikoff/the-farm-monitor/issues/102).
 
 ## Engineering Snapshot from Local Checklist
 
