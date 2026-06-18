@@ -4,6 +4,7 @@
 - [[Rust-Parity-and-Acceptance-Criteria|Rust Parity & Acceptance Criteria]]
 - [[Dashboard-Feature-Requirements-and-Logic|Feature Requirements & Logic]]
 - [[Operations-Reference|Operations Reference]]
+- [[Hosting-Infrastructure|Hosting Infrastructure]]
 - [[Model-Documentation-Process|Documentation Process]]
 - [[Process-Preferences-and-Issue-SOP|Process Preferences & Issue SOP]]
 
