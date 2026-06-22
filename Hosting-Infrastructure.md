@@ -11,8 +11,8 @@ Documents the physical hardware, network layout, and procurement status for self
 
 | Item | Status | Notes |
 |---|---|---|
-| Ethernet cable (Cat5e or Cat6) | **Needed** | 1 cable shared between Pi and laptop via switch |
-| Unmanaged ethernet switch (5-port) | **Needed** | Splits one router port to Pi 4 + laptop |
+| Ethernet cable (Cat5e or Cat6) | **In hand** | Shared between Pi and laptop via switch |
+| Unmanaged ethernet switch (5-port) | **In hand** | Splits one router port to Pi 4 + laptop |
 | MicroHDMI cable | Optional | Pi 4 uses micro-HDMI; only needed for monitor setup — headless SSH avoids this |
 
 ---
@@ -42,9 +42,9 @@ Both Pi and laptop share the single router port through the switch. Pi gets a st
 
 | Item | Est. Cost | Where to get |
 |---|---|---|
-| Ethernet cable Cat5e/Cat6 (3–6 ft) | $5–8 | Amazon, Best Buy |
-| TP-Link TL-SG105 5-port unmanaged switch | ~$15–18 | Amazon, Best Buy |
-**Estimated total: ~$20–26** (only ethernet cable + switch needed — everything else is in the CanaKit kit)
+| Ethernet cable Cat5e/Cat6 (3–6 ft) | Acquired | — |
+| 5-port unmanaged switch | Acquired | — |
+**Estimated additional required spend: $0** (current core hosting hardware in hand)
 
 > Pi 1 fallback would also need: full-size SD card ($8–12), Micro USB power supply ($5–10) — adds ~$13–22.
 
@@ -66,7 +66,7 @@ Both Pi and laptop share the single router port through the switch. Pi gets a st
 | Item | Status | Notes |
 |---|---|---|
 | CanaKit USB-C Power Supply (5V/3A, noise filter) | **In hand** | 5-foot cable, UL listed |
-| SanDisk 32 GB MicroSD card (NOOBS pre-loaded) | **In hand** | Class 10; will re-flash with Raspberry Pi OS |
+| SanDisk 32 GB MicroSD card (NOOBS pre-loaded) | **In hand** | Class 10; flashed with Raspberry Pi OS |
 | CanaKit Premium Black Case (high gloss) with fan | **In hand** | Fan included in case |
 | Set of 3 aluminum heat sinks | **In hand** | Pre-install before first boot |
 | Micro HDMI to HDMI cable (6 ft, 4K60P) | **In hand** | Available if headless setup fails |
@@ -114,12 +114,12 @@ The `farm-monitor-api` binary uses ~15–30 MB RAM and negligible CPU. The Pi 4 
 ## Task List
 
 ### Physical setup
-- [ ] Check Pi 4 RAM variant (label on board)
-- [ ] Check microSD card size (label on card)
-- [ ] Procure: ethernet cable, 5-port switch
-- [ ] Flash Raspberry Pi OS 64-bit (Bookworm) to microSD (headless, SSH enabled)
-- [ ] Connect Pi 4 to switch; connect switch to router and laptop
-- [ ] Boot Pi 4, confirm SSH access from laptop
+- [x] Check Pi 4 RAM variant (label on board) — 4 GB
+- [x] Check microSD card size (label on card) — 32 GB
+- [x] Procure: ethernet cable, 5-port switch
+- [x] Flash Raspberry Pi OS 64-bit (Bookworm) to microSD (headless, SSH enabled)
+- [x] Connect Pi 4 to switch; connect switch to router and laptop
+- [x] Boot Pi 4, confirm SSH access from laptop (user: robinwikoff)
 
 ### Software setup
 - [ ] Install Rust cross-compilation toolchain (`aarch64-unknown-linux-gnu`) in dev container
