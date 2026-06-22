@@ -12,6 +12,23 @@ Instruction convention:
 - Build/cross-compile and `scp` from VS Code Terminal.
 - Service management and runtime checks from Pi SSH via PC Terminal.
 
+### Reconnect Protocol (after Pi reboot)
+Use this exact flow every time a reboot is part of the step list:
+1. Open Pi SSH via PC Terminal.
+2. Run:
+```bash
+ssh robinwikoff@farm-monitor-pi.local
+```
+3. If hostname resolution fails, use Pi IP:
+```bash
+ssh robinwikoff@192.168.0.194
+```
+4. Verify session target:
+```bash
+hostname
+```
+Expected: `farm-monitor-pi`.
+
 ---
 
 ## Hardware Inventory
@@ -131,9 +148,9 @@ The `farm-monitor-api` binary uses ~15–30 MB RAM and negligible CPU. The Pi 4 
 - [x] Boot Pi 4, confirm SSH access from laptop (user: robinwikoff)
 
 ### Software setup
-- [ ] Install Rust cross-compilation toolchain (`aarch64-unknown-linux-gnu`) in dev container
-- [ ] Build release binary: `cargo build --release --target aarch64-unknown-linux-gnu`
-- [ ] Copy binary to Pi via `scp`
+- [x] Install Rust cross-compilation toolchain (`aarch64-unknown-linux-gnu`) in dev container
+- [x] Build release binary: `cargo build --release --target aarch64-unknown-linux-gnu`
+- [x] Copy binary to Pi via `scp`
 - [ ] Set up `VISUAL_CROSSING_API_KEY` environment variable on Pi
 - [ ] Create systemd unit to run `farm-monitor-api` as a persistent service
 - [ ] Confirm dashboard loads from laptop browser at Pi's LAN IP:8080

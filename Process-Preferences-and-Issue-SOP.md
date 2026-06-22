@@ -3,6 +3,21 @@
 ## Purpose
 Capture practical contributor process preferences, issue templates, and implementation SOPs.
 
+## Terminal Context Protocol
+Use these exact terms in setup/troubleshooting instructions:
+- VS Code Terminal: terminal inside this repository workspace.
+- Pi SSH via PC Terminal: terminal session where the PC is SSH'ed into the Raspberry Pi.
+
+When a step includes rebooting the Pi, instructions must include explicit reconnect commands.
+Required reconnect command format:
+```bash
+ssh robinwikoff@farm-monitor-pi.local
+```
+Fallback (if local hostname fails):
+```bash
+ssh robinwikoff@<pi-ip>
+```
+
 ## Local Environment Transfer Notes
 
 ### Gitignored runtime content
