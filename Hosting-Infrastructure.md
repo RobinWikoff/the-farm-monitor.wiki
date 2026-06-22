@@ -3,6 +3,15 @@
 ## Purpose
 Documents the physical hardware, network layout, and procurement status for self-hosted deployment of the Rust farm-monitor-api binary (Phase D, see issue #95 and #131).
 
+## Terminal Naming Standard
+Use these exact terms for all setup instructions:
+- VS Code Terminal: terminal inside this repository workspace.
+- Pi SSH via PC Terminal: terminal session where the PC is SSH'ed into the Raspberry Pi.
+
+Instruction convention:
+- Build/cross-compile and `scp` from VS Code Terminal.
+- Service management and runtime checks from Pi SSH via PC Terminal.
+
 ---
 
 ## Hardware Inventory
