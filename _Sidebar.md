@@ -5,6 +5,7 @@
 - [[Dashboard-Feature-Requirements-and-Logic|Feature Requirements & Logic]]
 - [[Operations-Reference|Operations Reference]]
 - [[Hosting-Infrastructure|Hosting Infrastructure]]
+- [[Weather-Station|Weather Station]]
 - [[Model-Documentation-Process|Documentation Process]]
 - [[Process-Preferences-and-Issue-SOP|Process Preferences & Issue SOP]]
 
