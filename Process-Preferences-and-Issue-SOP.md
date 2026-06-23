@@ -13,6 +13,11 @@ Use these exact terms in setup/troubleshooting instructions:
 - Default to one command per step unless explicitly batching commands.
 - Multi-command steps must still be directly pasteable as-is.
 - Avoid wrapped/incomplete fragments in prose for runnable commands.
+- Never place runnable commands in plain prose.
+- Always use a language-tagged fence (```bash).
+- Keep each step as a single copy/paste block; do not split one command across multiple messages.
+- If a command is long, keep it on one line or use explicit shell continuations that remain pasteable.
+- Prefix each step with required terminal context line: "Run in VS Code Terminal:" or "Run in Pi SSH via PC Terminal:".
 
 When a step includes rebooting the Pi, instructions must include explicit reconnect commands.
 Required reconnect command format:
