@@ -151,9 +151,15 @@ The `farm-monitor-api` binary uses ~15–30 MB RAM and negligible CPU. The Pi 4 
 - [x] Install Rust cross-compilation toolchain (`aarch64-unknown-linux-gnu`) in dev container
 - [x] Build release binary: `cargo build --release --target aarch64-unknown-linux-gnu`
 - [x] Copy binary to Pi via `scp`
-- [ ] Set up `VISUAL_CROSSING_API_KEY` environment variable on Pi
-- [ ] Create systemd unit to run `farm-monitor-api` as a persistent service
-- [ ] Confirm dashboard loads from laptop browser at Pi's LAN IP:8080
+- [ ] Set up `VISUAL_CROSSING_API_KEY` environment variable on Pi (placeholder file created; real key still needed)
+- [x] Create systemd unit to run `farm-monitor-api` as a persistent service
+- [x] Confirm dashboard loads from laptop browser at Pi's LAN IP:8080
+
+### Current runtime status (2026-06-23)
+- `farm-monitor.service` is enabled and survives reboot.
+- Service binds to `0.0.0.0:8080` via systemd override (`FM_BIND_ADDR=0.0.0.0:8080`).
+- Health endpoint reachable from PC:
+      - `curl -I http://farm-monitor-pi.local:8080/healthz` -> `HTTP/1.1 200 OK`
 
 ### Network / access
 - [ ] Decide on remote access method (Tailscale vs local-only vs port forward) — close issue #131
