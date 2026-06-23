@@ -8,6 +8,12 @@ Use these exact terms in setup/troubleshooting instructions:
 - VS Code Terminal: terminal inside this repository workspace.
 - Pi SSH via PC Terminal: terminal session where the PC is SSH'ed into the Raspberry Pi.
 
+## Command Formatting Protocol
+- All runnable commands must be provided in fenced code blocks for copy/paste.
+- Default to one command per step unless explicitly batching commands.
+- Multi-command steps must still be directly pasteable as-is.
+- Avoid wrapped/incomplete fragments in prose for runnable commands.
+
 When a step includes rebooting the Pi, instructions must include explicit reconnect commands.
 Required reconnect command format:
 ```bash
