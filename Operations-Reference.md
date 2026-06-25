@@ -7,36 +7,50 @@ Operational runbook for secrets management, repository protection, and recovery 
 
 | Secret | Where it is used | Where to store it |
 |---|---|---|
-| `VISUAL_CROSSING_API_KEY` | Live weather and AQI data (app + CI live tests) | Streamlit Cloud secrets + personal password manager |
-| `.streamlit/secrets.toml` (local dev file) | Local Streamlit development only | Never commit; regenerate from password manager |
+| `VISUAL_CROSSING_API_KEY` | Live weather and AQI data (Rust service on Pi + CI live tests) | Pi `.env` file + personal password manager |
 
 Rules:
-- `.streamlit/secrets.toml` is gitignored and must never be committed.
+- The key lives at `/home/robinwikoff/farm-monitor/.env` on the Pi as `VISUAL_CROSSING_API_KEY=<key>`.
 - If a secret is accidentally committed, rotate it immediately and purge exposed history.
 - GitHub secret scanning should remain enabled.
+- `.streamlit/secrets.toml` is no longer used (Streamlit decommissioned 2026-06-25).
 
-## Restore Procedure
+## Restore Procedure (Rust/Pi production)
 
-### Step 1: Re-clone and bootstrap
+### Step 1: Re-clone and build
 ```bash
 git clone https://github.com/RobinWikoff/the-farm-monitor.git
-cd the-farm-monitor
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+cd the-farm-monitor/rust
+CC_aarch64_unknown_linux_gnu=aarch64-linux-gnu-gcc \
+  CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc \
+  cargo build --release -p farm-monitor-api --target aarch64-unknown-linux-gnu
 ```
 
-### Step 2: Restore local secrets
-Create `.streamlit/secrets.toml`:
-```toml
-VISUAL_CROSSING_API_KEY = "<key from password manager>"
-ENV = "dev"
+### Step 2: Deploy binary to Pi
+```bash
+scp rust/target/aarch64-unknown-linux-gnu/release/farm-monitor-api \
+  robinwikoff@farm-monitor-pi.local:/tmp/farm-monitor-api.new
+ssh robinwikoff@farm-monitor-pi.local \
+  'sudo systemctl stop farm-monitor && \
+   sudo cp /tmp/farm-monitor-api.new /home/robinwikoff/farm-monitor/farm-monitor-api && \
+   sudo chmod +x /home/robinwikoff/farm-monitor/farm-monitor-api && \
+   sudo systemctl start farm-monitor'
 ```
 
-### Step 3: Re-connect Streamlit Cloud deployment
-1. Log in to `share.streamlit.io`.
-2. Create app pointing to `RobinWikoff/the-farm-monitor`, branch `main`, file `app.py`.
-3. Add cloud secrets: `VISUAL_CROSSING_API_KEY` and `ENV = "prod"`.
+### Step 3: Restore Pi secrets
+On the Pi, edit `/home/robinwikoff/farm-monitor/.env`:
+```
+VISUAL_CROSSING_API_KEY=<key from password manager>
+FM_BIND_ADDR=0.0.0.0:8080
+```
+Then `sudo systemctl restart farm-monitor`.
+
+### Step 4: Verify
+```bash
+curl http://farm-monitor-pi.local:8080/healthz
+curl http://farm-monitor-pi.local:8080/dashboard | grep 'Current source'
+```
+Expected: `visual-crossing`
 
 ## Repo Access and Protection Policy
 
