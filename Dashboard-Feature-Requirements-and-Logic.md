@@ -4,8 +4,8 @@
 This page is the canonical feature behavior reference for the Farm Monitor dashboard.
 
 ## Scope
-- Weather dashboard behavior in the Streamlit implementation.
-- Runtime profile behavior, fallback semantics, guardrails, and section-level feature logic.
+- Weather dashboard section requirements (layout, display logic, thresholds) are the parity reference for the Rust/Axum service at farm.robinwikoff.com.
+- Runtime profile and guardrail sections document the historical Python/Streamlit implementation (decommissioned 2026-06-25, archived in-repo).
 
 ## Weather Dashboard
 

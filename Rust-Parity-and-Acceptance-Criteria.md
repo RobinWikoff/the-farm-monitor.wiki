@@ -12,7 +12,7 @@ It consolidates:
 - issue and PR traceability evidence.
 
 ## Source of Truth Order
-1. `app.py` user-visible behavior
+1. Rust dashboard behavior (live at farm.robinwikoff.com) — `app.py` is historical reference only (decommissioned 2026-06-25)
 2. `Dashboard-Feature-Requirements-and-Logic`
 3. `Model-Specification`
 4. this wiki page (detailed parity baseline, taxonomy, and traceability)
@@ -27,47 +27,51 @@ If [`docs/rust-phase-c-ui-parity-checklist.md`](https://github.com/RobinWikoff/t
 
 This is the required top-to-bottom UI flow for parity reviews.
 
-### 1) Settings Controls (Unobtrusive)
-- Monitoring Mode selector (Winter (Warming Focus) vs Summer (Cooling Focus)).
-- Temperature Type selector (Feels Like vs Actual).
-- Kitty Wind Cutoff (mph) control.
-- Presentation requirement: controls must be visually unobtrusive and not dominate the top of the page.
-- Behavior requirement: all three controls must be functional and update dependent metrics/status/chart outputs.
-
-### 2) Header and Context
+### 1) Header and Context
 - Title heading: The Farm: How's the Weather?
 - Location and local time line: Loveland, CO | HH:MM:SS
 - Kitty Comfort Threshold summary banner.
+- Kitty banner requirement: include overall comfort status plus per-condition status for Temp and Wind.
+- Kitty banner requirement: Temp status compares current temperature against built-in comfort bounds; Wind status compares current wind against Kitty Wind Cutoff from Controls.
+- Kitty banner wording requirement: use Streamlit-equivalent phrasing semantics for temp and wind status lines (Good Temperature/Brr too cold/Too hot and Not too windy/Too windy).
 
-### 3) Temperature and Seasonal Status Section
+### 2) Temperature and Seasonal Status Section
 - Required content order: summary metrics, seasonal status banner, chart, legend/caption.
-- Required summary metrics: Temp Now, Today's High, Today's Low.
+- Required summary metrics order: Temp Now, Hourly Change, Today's High (selected temp type), Today's Low (selected temp type).
 - Required behavior: Feels Like vs Actual selection must drive metrics and chart values.
 
-### 4) Wind Section
+### 3) Wind Section
 - Required content order: wind summary banner/metrics, chart, legend/caption.
 - Required metric fields: Wind Speed Now, Wind Direction, Today's Fastest Wind, Today's Strongest Gust.
-- Required behavior: wind cutoff logic must use the sidebar Kitty Wind Cutoff value.
+- Required behavior: wind cutoff logic must use the Kitty Wind Cutoff value from the Controls section.
+- Wind banner requirement: include fastest-forecast wind summary with `at HH:00` context and cutoff warning semantics.
+- Strongest gust requirement: include time context (`at HH:00`) matching fastest-wind time treatment.
 
-### 5) Precipitation Section (Rain/Snow)
+### 4) Precipitation Section (Rain/Snow)
 - Required content order: summary metrics, chart, legend/caption.
 - Required metric fields: Rain or Snow Recently?, Total Accumulation So Far Today, Forecasted Precipitation Now %, Relative Humidity Now %.
 - Required behavior: Recently? must be based on observed-hours logic, not current hour only.
 
-### 6) Air Quality Section
+### 5) Air Quality Section
 - Required content order: summary metrics, chart, legend/caption, pollutant breakdown table.
 - Required metric fields: Current AQI, Highest AQI Today, Lowest AQI Today.
 - Required behavior: include AQI interpretation and missing-value semantics for pollutant fields.
 
-### 7) Sunrise / Sunset / Brightness Section
+### 6) Sunrise / Sunset / Brightness Section
 - Required content order: summary metrics, brightness chart, UV/cloud legend semantics.
 - Required metric fields: Sunrise, Sunset, Daylight Today, Peak UV Index Today.
 - Banner has: Sunrise, Sunset, Daylight Today, Peak UV Index Today.
+- Sunrise/Sunset delta wording requirement: use `(+Xm from yesterday)` phrasing.
 - Required UV behavior: Peak UV Index Today should include interpretation text and optional peak-hour context when available.
 
-### 8) Data Sources Section (final section)
+### 7) Data Sources Section
 - Required content order: provider/source transparency content with explanatory details.
 - Required behavior: include provider role context, blended-model caveats, and refresh-cadence context.
+
+### 8) Controls Section (final section)
+- Required controls: Monitoring Mode selector (Winter (Warming Focus) vs Summer (Cooling Focus)), Temperature Type selector (Feels Like vs Actual), Kitty Wind Cutoff (mph), and Apply action.
+- Required behavior: all controls are functional and update dependent metrics/status/chart outputs.
+- Required placement: Controls section appears after Data Sources as the final section in the vertical flow.
 
 ### Cross-Section Presentation Rule
 - Every chart-driven section must include:
@@ -90,8 +94,8 @@ This is the required top-to-bottom UI flow for parity reviews.
 ## Constraint Taxonomy
 
 ### P0 (must pass before [#102](https://github.com/RobinWikoff/the-farm-monitor/issues/102) close)
-- Control parity: monitoring mode, temperature type, kitty wind cutoff, runtime/profile context.
-- Section flow parity: kitty, temperature, wind, precipitation, AQI, brightness, data sources.
+- Control parity: monitoring mode, temperature type, kitty wind cutoff, runtime/profile context, and controls-section placement.
+- Section flow parity: header/context, temperature, wind, precipitation, AQI, brightness, data sources, controls.
 - Semantic parity: trend deltas, seasonal status logic, kitty comfort logic, AQI interpretation.
 - Chart intent parity: observed vs forecast semantics and legend intent for temperature/wind/precip/AQI/brightness.
 
@@ -111,11 +115,14 @@ This is the required top-to-bottom UI flow for parity reviews.
 - [ ] Feels Like vs Actual control equivalent exists.
 - [ ] Kitty wind cutoff control equivalent exists.
 - [ ] Runtime/profile context line equivalent exists.
-- [ ] Settings controls are unobtrusive and not a dominant hero-level block.
+- [ ] Controls are rendered as a dedicated Controls section card.
+- [ ] Controls section appears after Data Sources (final section).
 - [ ] Settings controls are interactive and update dependent outputs without code edits.
 
 ### Temperature and Seasonal Logic
 - [ ] Feels Like/Actual switch drives metrics and chart.
+- [ ] Temperature summary order is: Now, Hourly Change, High(selected type), Low(selected type).
+- [ ] High/Low labels explicitly include selected temperature type (Actual or Feels Like).
 - [ ] 1-hour delta uses "since HH:00" semantics.
 - [ ] Winter/summer status logic preserves success/info/warning branches.
 - [ ] Historical-band intent preserved when available.
@@ -124,12 +131,18 @@ This is the required top-to-bottom UI flow for parity reviews.
 - [ ] Uses temperature range, wind threshold, and rain/snow checks.
 - [ ] Wind check uses max(speed, gust) where data exists.
 - [ ] Overall + per-condition explanation is shown.
+- [ ] Temp status explicitly compares current value vs built-in comfort threshold bounds.
+- [ ] Wind status explicitly compares current value vs Kitty Wind Cutoff value from Controls.
+- [ ] Temp/wind status wording follows Streamlit-equivalent phrase semantics.
 
 ### Wind, Precip, AQI, Brightness
 - [ ] Wind: banner + speed delta + direction + fastest + gust + chart intent.
+- [ ] Wind banner mirrors fastest-forecast wording semantics and cutoff warning behavior.
+- [ ] Strongest gust includes time context (`at HH:00`).
 - [ ] Precip: recently boolean uses observed hours + total + now probability/humidity + chart intent.
 - [ ] AQI: current/high/low + interpretation + chart intent + pollutant missing-value semantics.
 - [ ] Brightness: sunrise/sunset/daylight deltas + peak UV interpretation + UV/cloud dual-axis intent.
+- [ ] Sunrise/Sunset deltas use `from yesterday` wording.
 - [ ] Wind/AQI/Precip/Brightness use production-like line/area mark semantics with actual-vs-forecast distinction.
 
 ### Transparency and Reliability
