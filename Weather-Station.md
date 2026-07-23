@@ -113,12 +113,12 @@ using namespace PowerFeather;
 
 extern "C" void app_main()
 {
-    Board.init(500);  // 500 mAh battery capacity
+    Board.init(40);    // 40 mAh battery (SparkFun Polymer Lithium Ion, JST-SH)
     Board.setSupplyMaintainVoltage(12000);  // MPP voltage for PowerFeather Solar Panel
 }
 ```
 
-> `init(500)` sets the battery capacity in mAh — adjust if using a different cell.
+> `init(40)` sets the battery capacity in mAh — match this to your actual cell.
 > `setSupplyMaintainVoltage(12000)` tells the PMIC to maintain 12 V on `VDC`, enabling maximum power extraction from the panel.
 
 #### Build and Re-flash
@@ -129,15 +129,16 @@ idf.py flash
 ```
 
 #### Hardware State After Solar Setup
-- ProtoWing stacked on PowerFeather.
+- ProtoWing stacked on PowerFeather (friction-fit headers; solder before field deployment).
 - Solar panel connected via DC5521 barrel jack.
-- Firmware configured with MPPT voltage (12000 mV).
-- LiPo battery charging from solar when panel is illuminated.
+- Firmware flashed with MPPT voltage (12000 mV) and correct battery capacity (40 mAh).
+- Confirmed: red CHG LED flashes in direct sunlight — battery charging from solar panel. ✓
 
 #### Next Steps
-- Option A: Connect BME280 via I2C on breadboard and write/flash a sensor-read sketch.
-- Option B: Wire rain gauge / anemometer via RJ11 and test pulse-counting firmware.
-- Refer to issues #133–#136 for bench test and wiring workstreams.
+- Add environmental sensors: BME280 via I2C for temperature/pressure/humidity.
+- Add wind/rain sensors: anemometer + rain gauge via RJ11.
+- Connect weather station to Raspberry Pi host for Farm Monitor data pipeline integration.
+- Solder headers before field deployment.
 
 ## Weather Station Conceptual Model
 
