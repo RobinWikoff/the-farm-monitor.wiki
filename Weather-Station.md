@@ -69,6 +69,71 @@ Status: MCU SDK set up and first firmware flashed. Next: sensor bench testing (B
 - LiPo battery connected; board runs from battery when USB-C unplugged.
 - No sensors connected yet.
 
+---
+
+### Solar Panel Setup via ProtoWing — 2026-07-23
+
+**Goal:** Connect the PowerFeather Solar Panel to the MCU via the ProtoWing's barrel connector and update firmware to enable MPPT (maximum power point tracking).
+
+**References:**
+- [Using a Solar Panel](https://docs.powerfeather.dev/guides/use_solar_panel)
+- [PowerFeather ProtoWing](https://docs.powerfeather.dev/hardware/protowing)
+- [PowerFeather Solar Panel specs](https://docs.powerfeather.dev/hardware/solar_panel)
+
+#### Solar Panel Specs (PowerFeather Solar Panel)
+
+| Spec | Value |
+|------|-------|
+| Power | 10 W |
+| Vmp (MPP voltage) | 12 V / 12000 mV |
+| Voc (open circuit) | 13.9 V |
+| Connector | Center-positive DC5521 (5.5 mm OD / 2.1 mm ID) |
+| Dimensions | 355 × 180 × 18 mm |
+
+> **Selection note:** Avoid "12 V" panels from generic suppliers — many have Voc ~21 V which exceeds the 18 V `VDC` limit and can permanently damage the board.
+
+#### Physical Connection
+
+1. **Stack the ProtoWing** onto the PowerFeather (wing connector aligns to the header pins).
+2. **Plug the solar panel's DC5521 barrel connector** into the ProtoWing's barrel jack.
+   - Center-positive; the ProtoWing routes center (+) → `VDC` and sleeve (−) → `GND`.
+   - **No reverse polarity protection** — double-check polarity before connecting.
+3. Verify: barrel connector seated fully, no exposed contacts.
+
+#### Firmware Update
+
+Add `setSupplyMaintainVoltage` after `Board.init()` to enable MPPT for the solar panel.
+
+Updated `main/powerfeather_project.cpp`:
+
+```cpp
+#include <PowerFeather.h>
+
+using namespace PowerFeather;
+
+extern "C" void app_main()
+{
+    Board.init(500);  // 500 mAh battery capacity
+    Board.setSupplyMaintainVoltage(12000);  // MPP voltage for PowerFeather Solar Panel
+}
+```
+
+> `init(500)` sets the battery capacity in mAh — adjust if using a different cell.
+> `setSupplyMaintainVoltage(12000)` tells the PMIC to maintain 12 V on `VDC`, enabling maximum power extraction from the panel.
+
+#### Build and Re-flash
+
+```
+idf.py build
+idf.py flash
+```
+
+#### Hardware State After Solar Setup
+- ProtoWing stacked on PowerFeather.
+- Solar panel connected via DC5521 barrel jack.
+- Firmware configured with MPPT voltage (12000 mV).
+- LiPo battery charging from solar when panel is illuminated.
+
 #### Next Steps
 - Option A: Connect BME280 via I2C on breadboard and write/flash a sensor-read sketch.
 - Option B: Wire rain gauge / anemometer via RJ11 and test pulse-counting firmware.
