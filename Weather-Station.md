@@ -3,7 +3,76 @@
 ## Purpose
 Planning page for physical weather station design, assembly, weatherproofing, and integration into Farm Monitor.
 
-Status: Concept and planning stage.
+Status: MCU SDK set up and first firmware flashed. Next: sensor bench testing (BME280 or wind/rain via RJ11).
+
+## MCU Setup Log
+
+### PowerFeather SDK Setup — 2026-07-23
+
+**Goal:** Set up the PowerFeather ESP32-S3 microcontroller with the ESP-IDF toolchain and flash a minimal firmware to verify the hardware and toolchain are working.
+
+**Environment:** Windows 11, ESP-IDF v5.5, PowerFeather-SDK 2.x
+
+#### Steps Completed
+
+1. **Installed ESP-IDF v5.5**
+   - PowerFeather-SDK 2.x requires ESP-IDF v5.2–v5.5. ESP-IDF v6.x is not compatible.
+   - Downloaded and ran the ESP-IDF Windows installer for v5.5 from the Espressif website.
+   - Ran `install.bat` to set up the Python virtual environment for v5.5.
+   - **Important:** Use `cmd.exe` (not PowerShell) to run `export.bat` — `.bat` files do not carry environment variables into PowerShell sessions.
+   - Launch sequence for future sessions: open `cmd.exe` → run `C:\esp-idf-v5.5\export.bat` → navigate to project directory.
+
+2. **Created project**
+   - Ran `idf.py create-project "powerfeather_project"` from the ESP-IDF terminal.
+   - Project created at `C:\Users\Robin\OneDrive\Desktop\powerfeather_project`.
+
+3. **Renamed main source file**
+   - Renamed `main\powerfeather_project.c` → `main\powerfeather_project.cpp` (PowerFeather-SDK requires C++).
+
+4. **Edited `main\CMakeLists.txt`**
+   - Changed `powerfeather_project.c` to `powerfeather_project.cpp` to match the rename.
+
+5. **Replaced `main\powerfeather_project.cpp` with minimal firmware**
+   ```cpp
+   #include <PowerFeather.h>
+
+   using namespace PowerFeather;
+
+   extern "C" void app_main()
+   {
+       Board.init();
+   }
+   ```
+
+6. **Added PowerFeather-SDK dependency**
+   ```
+   idf.py add-dependency "powerfeather/powerfeather-sdk^2.0.0"
+   ```
+
+7. **Set ESP32-S3 target and configured board revision**
+   ```
+   idf.py set-target esp32s3
+   idf.py menuconfig
+   ```
+   - In menuconfig: `Component config → PowerFeather-SDK → ESP32-S3 PowerFeather board revision → ESP32-S3 PowerFeather V2`
+
+8. **Built and flashed**
+   ```
+   idf.py build
+   idf.py flash
+   ```
+   - Build succeeded. Firmware flashed successfully via USB-C.
+   - Board booted (brief green LED on first boot), then idle — expected for minimal firmware.
+
+#### Hardware State After Setup
+- PowerFeather MCU flashed with minimal firmware.
+- LiPo battery connected; board runs from battery when USB-C unplugged.
+- No sensors connected yet.
+
+#### Next Steps
+- Option A: Connect BME280 via I2C on breadboard and write/flash a sensor-read sketch.
+- Option B: Wire rain gauge / anemometer via RJ11 and test pulse-counting firmware.
+- Refer to issues #133–#136 for bench test and wiring workstreams.
 
 ## Weather Station Conceptual Model
 
