@@ -27,8 +27,8 @@ graph LR
     BME["BME280\nTemp · Pressure · Humidity\nI2C · 3.3V\n🟡 in hand"]:::inhand
     WSKIT["Anemometer + Rain Gauge\nWeatherStationSensorKit01\nRJ11 output\n🟡 in hand"]:::inhand
 
-    WIRE_I2C["I2C wiring\n4-pin: VCC·GND·SCL·SDA\nSCL=GPIO36 · SDA=GPIO35\n⬜ cable TBD"]:::tbd
-    RJ11B["SparkFun RJ11 Breakout\n+ uxcell 6P6C jacks\nGPIO pins TBD\n🟡 in hand"]:::inhand
+    WIRE_I2C["I2C wiring\n4-pin: VCC·GND·SCL·SDA\nSCL=GPIO22 · SDA=GPIO21\n🟡 STEMMA QT cable in hand"]:::inhand
+    RJ11B["2× SparkFun RJ11 Breakout · E6\nGPIO17/18 (wind) · GPIO19/20 (rain)\n🟡 1 in hand, need 2nd"]:::inhand
 
     PI["Raspberry Pi\nFarm Monitor host\n🔵 existing infra"]:::infra
 
@@ -47,9 +47,9 @@ graph LR
 ✅ = decided · ⬜ = TBD / not yet resolved
 
 ### Electronics / Wiring
-- ✅ **RJ11 interface** — SparkFun RJ11 Breakout board + uxcell 10pc 6P6C PCB socket jacks (both in hand). Two female RJ11 connections needed (wind + rain). SparkFun breakout provides one; uxcell sockets provide additional PCB-mount jacks. Final mounting location (ProtoWing perfboard area or separate protoboard inside enclosure) TBD.
-- ⬜ **I2C connection to BME280** — Module is GY-BME280 4-pin (VCC/GND/SCL/SDA), 5V, with header pins included but not soldered. No STEMMA QT connector — bare wire to PowerFeather header pins. Pinout: SCL=GPIO36, SDA=GPIO35. Cable routing and length TBD.
-- ⬜ **GPIO pin assignments** — Wind and rain pulse GPIO pins not yet assigned. WeatherStationSensorKit01 RJ11 wiring pinout (which pin = wind, which = rain, signal levels) needs verification before assignment.
+- ✅ **RJ11 interface** — 2× SparkFun RJ11 Breakout boards (one per sensor: wind + rain). GPIO breakout through-holes connect to PowerFeather header pins. RJ11 sockets face out for sensor cables. **Note:** uxcell 6P6C jacks (E7) are not compatible with SparkFun PCB footprint — need to purchase SparkFun-compatible jacks for both boards. GPIO assignments: Wind=GPIO17(speed)/GPIO18(direction), Rain=GPIO19/GPIO20. VCC(3.3V) and GND shared between both boards.
+- ✅ **I2C connection to BME280** — Module is GY-BME280 4-pin (VIN/GND/SCL/SDA). Plan: VIN→PowerFeather 3.3V, GND→GND, SCL→GPIO22, SDA→GPIO21. Wire with STEMMA QT 4-pin cable (E11, in hand). Verify GPIO21/22 not in conflict with PowerFeather internal use before finalizing. Reference: [ESP32 + BME280 I2C example](https://zhillan-arf.medium.com/using-bme280-to-display-temperature-humidity-and-pressure-with-esp32-91333957c9e). In firmware: `Wire.begin(21, 22)` or `Wire1.begin(21, 22)`.
+- ✅ **GPIO pin assignments** — Wind: GPIO17 (speed pulse, digital INPUT_PULLUP + interrupt), GPIO18 (direction, analog ADC or digital TBD). Rain: GPIO19 (reed switch pulse, INPUT_PULLUP + interrupt), GPIO20 (spare/ground). BME280 I2C: SDA=GPIO21, SCL=GPIO22. **Needs verification** against PowerFeather internal GPIO usage before wiring.
 - ⬜ **Outdoor cable routing** — Cable types, lengths, conduit, and weatherproofing. Unknown until post placement is finalized and sensor heights decided.
 
 ### Physical Structure
@@ -86,13 +86,13 @@ graph TB
     subgraph ENCLOSURE ["Adrinfly SA04-427H004 (IP65 ABS)\n5.9×3.9×2.8in exterior · grid mounting plate\n⬜ not yet purchased · mounted on 4×4 post"]
         MCU_STACK["PowerFeather + ProtoWing\n(stacked · corner-mounted\nto internal back plate)\n🟢 tested"]:::tested
         LIPO_INT["LiPo Battery\n40mAh · JST-SH\n🟢 tested"]:::tested
-        RJ11_INT["SparkFun RJ11 Breakout\n+ uxcell 6P6C jacks\n🟡 in hand"]:::inhand
+        RJ11_INT["2× SparkFun RJ11 Breakout · E6\nGPIO17/18 (wind) · GPIO19/20 (rain)\n🟡 1 in hand, need 2nd"]:::inhand
         MCU_STACK --- LIPO_INT
-        MCU_STACK -->|"GPIO TBD"| RJ11_INT
+    MCU_STACK -->|"GPIO17/18 (wind)\nGPIO19/20 (rain)"| RJ11_INT
     end
 
     SOLAR_EXT -->|"DC5521 cable\nvia cable gland → ProtoWing barrel jack"| MCU_STACK
-    MCU_STACK -->|"I2C 4-wire\nSCL=GPIO36 · SDA=GPIO35\n⬜ cable TBD"| BME_EXT
+    MCU_STACK -->|"I2C 4-wire\nSCL=GPIO22 · SDA=GPIO21\n🟡 STEMMA QT cable in hand"| BME_EXT
     RJ11_INT -->|"RJ11 · wind\n⬜ GPIO TBD"| WIND_EXT
     RJ11_INT -->|"RJ11 · rain\n⬜ GPIO TBD"| RAIN_EXT
 ```
@@ -141,11 +141,12 @@ Tracking all parts for the weather station build. Fill in prices as purchased.
 | E3 | PowerFeather Solar Panel 10W | [elecrow.com](https://www.elecrow.com/powerfeather-solar-panel.html) | 1 | 1 | 🟢 tested | — | — | full price | DC5521 center-pos, 12V MPP, 13.9V Voc |
 | E4 | SparkFun LiPo 40mAh JST-SH | [sparkfun.com](https://www.sparkfun.com/polymer-lithium-ion-battery-40mah-jst-sh.html) | 1 | 1 | 🟢 tested | — | — | full price | JST-SH 2-pin |
 | E5 | GY-BME280 4-pin I2C module | [Walmart (uxcell)](https://www.walmart.com/ip/19501971065) | 2 | 1 | 🟡 in hand | — | — | Price Paid ÷ 2 | 13×10.6mm, 5V input, 4P header pins incl. |
-| E6 | SparkFun RJ11 Breakout | [sparkfun.com](https://www.sparkfun.com/sparkfun-rj11-breakout.html) | 1 | 1 | 🟡 in hand | — | — | full price | Breaks 6P6C RJ11 to 0.1" pitch pins |
-| E7 | uxcell 6P6C RJ11 PCB jacks | [Amazon](https://www.amazon.com/dp/B01MAWM53V) | 10 | 2 | 🟡 in hand | — | — | (2 ÷ 10) × Price Paid | PCB socket mount, for wind + rain |
+| E6 | SparkFun RJ11 Breakout | [sparkfun.com](https://www.sparkfun.com/sparkfun-rj11-breakout.html) | 1 | 2 | 🟡 in hand (1); need 2nd | — | — | full price ×2 | Need 2 boards — one per sensor (wind + rain). Must also purchase SparkFun-compatible 6P6C jacks (uxcell jacks not compatible with PCB footprint). |
+| E7 | uxcell 6P6C RJ11 PCB jacks | [Amazon](https://www.amazon.com/dp/B01MAWM53V) | 10 | 0 | 🟡 in hand / not used | — | — | — | **Not compatible** with SparkFun RJ11 Breakout PCB footprint. Kept in inventory. Need to purchase SparkFun-compatible jacks instead. |
 | E8 | WeatherStationSensorKit01 | — | 1 | 1 | 🟡 in hand | — | — | full price | Anemometer + rain gauge, RJ11 output |
 | E9 | Male pin headers 2.54mm | — | — | 32 pins (2×16) | 🟡 in hand | — | — | prorated | For PowerFeather |
 | E10 | Female socket headers 2.54mm | — | — | 32 pins (2×16) | 🟡 in hand | — | — | prorated | For ProtoWing |
+| E11 | STEMMA QT / Qwiic JST SH 4-pin I2C cable | [adafruit.com](https://www.adafruit.com/product/4210) | many | 1 | 🟡 in hand | — | — | prorated | 4-wire (VCC·GND·SCL·SDA), for BME280 I2C connection |
 
 ### 3D Printing
 
