@@ -27,8 +27,8 @@ graph LR
     BME["BME280\nTemp · Pressure · Humidity\nI2C · 3.3V\n🟡 in hand"]:::inhand
     WSKIT["Anemometer + Rain Gauge\nWeatherStationSensorKit01\nRJ11 output\n🟡 in hand"]:::inhand
 
-    WIRE_I2C["I2C wiring\nSTEMMA QT or bare wire?\nSCL=GPIO36 · SDA=GPIO35\n⬜ TBD"]:::tbd
-    RJ11B["RJ11 breakout / adapter\nGPIO pins TBD\n⬜ TBD"]:::tbd
+    WIRE_I2C["I2C wiring\n4-pin: VCC·GND·SCL·SDA\nSCL=GPIO36 · SDA=GPIO35\n⬜ cable TBD"]:::tbd
+    RJ11B["SparkFun RJ11 Breakout\n+ uxcell 6P6C jacks\nGPIO pins TBD\n🟡 in hand"]:::inhand
 
     PI["Raspberry Pi\nFarm Monitor host\n🔵 existing infra"]:::infra
 
@@ -44,31 +44,86 @@ graph LR
 
 ## Open Design Items
 
-These are areas where decisions have not been made yet. Tracked here for planning; do not assume defaults.
+✅ = decided · ⬜ = TBD / not yet resolved
 
 ### Electronics / Wiring
-- **I2C connection to BME280** — STEMMA QT 4-pin cable (plug-and-play if BME280 has QT connector) vs bare wire to header pins. BME280 breakout connector type not confirmed.
-- **RJ11 interface strategy** — Need a way to break out the RJ11 signal wires to GPIO header pins. Options: RJ11 breakout board, cut cable and terminate to Dupont, custom connector. Not decided.
-- **GPIO pin assignments** — Wind pulse and rain pulse GPIO pins on PowerFeather not yet assigned. Depend on RJ11 wiring strategy and any shared-pin conflicts.
-- **Outdoor cable routing** — Cable types, lengths, and weatherproofing for runs from enclosure to sensors. Unknown until post placement and sensor positions are decided.
+- ✅ **RJ11 interface** — SparkFun RJ11 Breakout board + uxcell 10pc 6P6C PCB socket jacks (both in hand). Two female RJ11 connections needed (wind + rain). SparkFun breakout provides one; uxcell sockets provide additional PCB-mount jacks. Final mounting location (ProtoWing perfboard area or separate protoboard inside enclosure) TBD.
+- ⬜ **I2C connection to BME280** — Module is GY-BME280 4-pin (VCC/GND/SCL/SDA), 5V, with header pins included but not soldered. No STEMMA QT connector — bare wire to PowerFeather header pins. Pinout: SCL=GPIO36, SDA=GPIO35. Cable routing and length TBD.
+- ⬜ **GPIO pin assignments** — Wind and rain pulse GPIO pins not yet assigned. WeatherStationSensorKit01 RJ11 wiring pinout (which pin = wind, which = rain, signal levels) needs verification before assignment.
+- ⬜ **Outdoor cable routing** — Cable types, lengths, conduit, and weatherproofing. Unknown until post placement is finalized and sensor heights decided.
 
 ### Physical Structure
-- **Post placement** — Final location (South vs East of house) not decided. Affects sun exposure for solar, sensor exposure, and cable run lengths.
-- **Main electronics enclosure** — Sealed weatherproof enclosure for PowerFeather + ProtoWing + battery. Part not selected. Connector gland count and sizes unknown until wiring is finalized.
-- **BME280 housing** — Must be ventilated (Stevenson screen style) to allow accurate ambient readings while protecting from direct rain and sun. Will be 3D printed. STL files not selected.
-- **Solar panel mounting** — Bracket or arm off the post. Angle and orientation not decided.
-- **Anemometer mounting height and clearance** — Standard recommendation is 10m; practical height TBD based on post and site.
-- **Rain gauge placement** — Needs clear sky above, away from drip edges and overhangs.
-
-### 3D Printing
-- BME280 Stevenson screen housing — STL source not selected (custom design vs. existing community file)
-- 3D printer availability and filament — status not confirmed
-- Material choice for outdoor UV/weather exposure (PETG or ASA typical for outdoor prints)
+- ✅ **Post placement** — South of house at **40.371800, -105.057964**. Decided 2026-07-27. Post not yet purchased or installed.
+- ✅ **Solar panel orientation** — South-facing, **~40° tilt** (match latitude: 40.3718°N). Bracket/mount not yet sourced.
+- ⬜ **Main electronics enclosure** — Candidate: [Newhouse Electric NEMA 4X junction box](https://www.homedepot.com/pep/NEWHOUSE-ELECTRIC-NEMA-4X-2-95-in-L-x-3-54-in-W-x-5-91-in-H-PC-Plastic-Gray-Weatherproof-Electrical-Junction-Box-with-Hinged-Cover-NHWE-S/330789991) (~2.95"×3.54"×5.91" exterior, gray PC plastic, hinged cover). Not yet purchased. Verify interior dimensions can fit PowerFeather stack + battery + RJ11 boards.
+- ⬜ **Enclosure internal layout** — Component positions and mounting not yet designed. All components have corner mounting holes. Likely 3D printed internal back plate. See Physical Layout diagram below.
+- ✅ **BME280 housing STL** — Top candidate: [Thingiverse thing:3222082](https://www.thingiverse.com/thing:3222082/remixes) (Stevenson screen with arm bracket and cable management). Not yet printed.
+- ⬜ **Anemometer mounting** — Height TBD (standard is ~10m; practical height depends on post). Must be clear of obstructions in all directions.
+- ⬜ **Rain gauge placement** — Needs open sky directly above, clear of roof drip lines. Position TBD.
+- ⬜ **Post and mounting hardware** — 4×4" post not yet purchased. Ground anchor/base, solar panel bracket, sensor arms not yet sourced.
 
 ### Data Integration
-- **JSON schema** for weather station payloads — not defined yet
-- **Transport protocol** — WiFi direct to Pi (HTTP/MQTT/WebSocket)? BLE? Not decided.
-- **Farm Monitor data pipeline** — Where weather station data enters the Rust/Axum backend. Not designed yet.
+- ⬜ **JSON schema** for weather station payloads — not defined yet
+- ⬜ **Transport protocol** — WiFi to Pi (HTTP/MQTT/WebSocket?) or BLE. Not decided.
+- ⬜ **Farm Monitor data pipeline** — Entry point into Rust/Axum backend not designed.
+
+## Physical Layout
+
+Shows what lives inside the main enclosure and how external components connect to it. Internal component layout is not yet designed — positions shown are illustrative.
+
+```mermaid
+graph TB
+    classDef tested fill:#22c55e,color:#000,stroke:#16a34a
+    classDef inhand fill:#f59e0b,color:#000,stroke:#d97706
+    classDef tbd fill:#94a3b8,color:#000,stroke:#64748b
+
+    SOLAR_EXT["☀️ Solar Panel\n10W · 355×180mm\nSouth-facing · ~40° tilt\n🟢 in hand"]:::tested
+    BME_EXT["🌡 BME280 in Stevenson Screen\n3D printed · ventilated\nThingiverse thing:3222082\n⬜ not yet printed"]:::tbd
+    WIND_EXT["🌬 Anemometer\nWeatherStationSensorKit01\nRJ11 cable\n🟡 in hand"]:::inhand
+    RAIN_EXT["🌧 Rain Gauge\nWeatherStationSensorKit01\nRJ11 cable\n🟡 in hand"]:::inhand
+
+    subgraph ENCLOSURE ["Main Enclosure — NEMA 4X candidate\n~2.95×3.54×5.91in exterior\n⬜ not yet purchased · mounted on 4×4 post"]
+        MCU_STACK["PowerFeather + ProtoWing\n(stacked · corner-mounted\nto internal back plate)\n🟢 tested"]:::tested
+        LIPO_INT["LiPo Battery\n40mAh · JST-SH\n🟢 tested"]:::tested
+        RJ11_INT["SparkFun RJ11 Breakout\n+ uxcell 6P6C jacks\n🟡 in hand"]:::inhand
+        MCU_STACK --- LIPO_INT
+        MCU_STACK -->|"GPIO TBD"| RJ11_INT
+    end
+
+    SOLAR_EXT -->|"DC5521 cable\nvia cable gland → ProtoWing barrel jack"| MCU_STACK
+    MCU_STACK -->|"I2C 4-wire\nSCL=GPIO36 · SDA=GPIO35\n⬜ cable TBD"| BME_EXT
+    RJ11_INT -->|"RJ11 · wind\n⬜ GPIO TBD"| WIND_EXT
+    RJ11_INT -->|"RJ11 · rain\n⬜ GPIO TBD"| RAIN_EXT
+```
+
+## 3D Printing Setup
+
+### Printer: Elegoo Centauri Carbon
+- **Status:** At Storage office shop · belongs to Alex · not set up · Alex has used it previously
+- **Build volume:** 256 × 256 × 256 mm
+- **Max speed:** 500 mm/s (recommended 250 mm/s) · CoreXY
+- **Supported filaments:** ABS, ASA, PETG, PLA, TPU, PC, PA, carbon/glass fiber reinforced
+- **Filament diameter:** 1.75 mm
+- **Enclosure:** Fully enclosed chamber — required for ABS/ASA warping prevention
+- **Leveling:** 121-point auto-leveling
+
+### Filament: Polymaker PolyLite ABS — White 1.75mm, 1kg
+- **Status:** In hand · 1kg spool
+- **Note:** ABS works for outdoor parts and prints well in an enclosed printer, but has some UV degradation over years. ASA would be the better long-term outdoor choice. ABS is what's available now — fine for initial prints.
+
+### Setup Prerequisites (before first print)
+- [ ] **Location confirmed:** Storage office shop
+- [ ] **Environment:** AC / temperature-controlled space (ABS needs stable ~25°C+ ambient), stable non-vibrating table/surface, active ventilation exhausting ABS fumes to outside
+- [ ] **Laptop:** User's Windows laptop with [Elegoo slicer software](https://www.elegoo.com/pages/download) downloaded and installed
+- [ ] **Coordinate with Alex:** Setup walkthrough, printer configuration check
+
+### Parts to Print
+
+| Part | STL Source | Material | Status |
+|------|------------|----------|--------|
+| BME280 Stevenson screen housing | [Thingiverse thing:3222082](https://www.thingiverse.com/thing:3222082/remixes) (top candidate) | ABS (or ASA if sourced) | Not printed |
+| Enclosure internal back plate / component mounts | Custom design — not yet started | ABS | Not designed |
+| Additional parts | TBD as design progresses | — | — |
 
 ## MCU Setup Log
 
