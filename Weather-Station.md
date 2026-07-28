@@ -3,7 +3,72 @@
 ## Purpose
 Planning page for physical weather station design, assembly, weatherproofing, and integration into Farm Monitor.
 
-Status: MCU SDK set up and first firmware flashed. Next: sensor bench testing (BME280 or wind/rain via RJ11).
+Status: MCU + ProtoWing + solar panel assembled and tested. Next: sensor integration (BME280, wind/rain), physical design, and Pi data integration.
+
+## Electronics Diagram
+
+> **Legend:** 🟢 In hand + assembled/tested · 🟡 In hand, not yet integrated · 🔵 Existing infrastructure · ⬜ Design decision pending / not yet sourced
+
+```mermaid
+graph LR
+    classDef tested fill:#22c55e,color:#000,stroke:#16a34a
+    classDef inhand fill:#f59e0b,color:#000,stroke:#d97706
+    classDef tbd fill:#94a3b8,color:#000,stroke:#64748b
+    classDef infra fill:#3b82f6,color:#fff,stroke:#2563eb
+
+    SOLAR["☀️ Solar Panel\n10W · 12V MPP\nDC5521 connector\n🟢 tested"]:::tested
+    LIPO["🔋 LiPo Battery\n40mAh · JST-SH\n🟢 tested"]:::tested
+    USB["💻 USB-C\n5V · dev/flash only\n🔵 infra"]:::infra
+
+    PW["ProtoWing\nBarrel jack breakout\n1×16 headers × 2\n🟢 tested"]:::tested
+
+    MCU["PowerFeather\nESP32-S3\nMPPT firmware\n🟢 tested"]:::tested
+
+    BME["BME280\nTemp · Pressure · Humidity\nI2C · 3.3V\n🟡 in hand"]:::inhand
+    WSKIT["Anemometer + Rain Gauge\nWeatherStationSensorKit01\nRJ11 output\n🟡 in hand"]:::inhand
+
+    WIRE_I2C["I2C wiring\nSTEMMA QT or bare wire?\nSCL=GPIO36 · SDA=GPIO35\n⬜ TBD"]:::tbd
+    RJ11B["RJ11 breakout / adapter\nGPIO pins TBD\n⬜ TBD"]:::tbd
+
+    PI["Raspberry Pi\nFarm Monitor host\n🔵 existing infra"]:::infra
+
+    SOLAR -->|"DC5521 cable\n~30cm included"| PW
+    PW -->|"header pins · VDC pin\nmax 18V · 2A"| MCU
+    LIPO -->|"JST-SH\nBATP/BATN"| MCU
+    USB -.->|"dev/flash only"| MCU
+    MCU -->|WIRE_I2C| BME
+    MCU --> RJ11B
+    RJ11B -->|"RJ11"| WSKIT
+    MCU -.->|"WiFi 2.4GHz\nJSON · protocol TBD"| PI
+```
+
+## Open Design Items
+
+These are areas where decisions have not been made yet. Tracked here for planning; do not assume defaults.
+
+### Electronics / Wiring
+- **I2C connection to BME280** — STEMMA QT 4-pin cable (plug-and-play if BME280 has QT connector) vs bare wire to header pins. BME280 breakout connector type not confirmed.
+- **RJ11 interface strategy** — Need a way to break out the RJ11 signal wires to GPIO header pins. Options: RJ11 breakout board, cut cable and terminate to Dupont, custom connector. Not decided.
+- **GPIO pin assignments** — Wind pulse and rain pulse GPIO pins on PowerFeather not yet assigned. Depend on RJ11 wiring strategy and any shared-pin conflicts.
+- **Outdoor cable routing** — Cable types, lengths, and weatherproofing for runs from enclosure to sensors. Unknown until post placement and sensor positions are decided.
+
+### Physical Structure
+- **Post placement** — Final location (South vs East of house) not decided. Affects sun exposure for solar, sensor exposure, and cable run lengths.
+- **Main electronics enclosure** — Sealed weatherproof enclosure for PowerFeather + ProtoWing + battery. Part not selected. Connector gland count and sizes unknown until wiring is finalized.
+- **BME280 housing** — Must be ventilated (Stevenson screen style) to allow accurate ambient readings while protecting from direct rain and sun. Will be 3D printed. STL files not selected.
+- **Solar panel mounting** — Bracket or arm off the post. Angle and orientation not decided.
+- **Anemometer mounting height and clearance** — Standard recommendation is 10m; practical height TBD based on post and site.
+- **Rain gauge placement** — Needs clear sky above, away from drip edges and overhangs.
+
+### 3D Printing
+- BME280 Stevenson screen housing — STL source not selected (custom design vs. existing community file)
+- 3D printer availability and filament — status not confirmed
+- Material choice for outdoor UV/weather exposure (PETG or ASA typical for outdoor prints)
+
+### Data Integration
+- **JSON schema** for weather station payloads — not defined yet
+- **Transport protocol** — WiFi direct to Pi (HTTP/MQTT/WebSocket)? BLE? Not decided.
+- **Farm Monitor data pipeline** — Where weather station data enters the Rust/Axum backend. Not designed yet.
 
 ## MCU Setup Log
 
