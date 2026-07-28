@@ -55,9 +55,8 @@ graph LR
 ### Physical Structure
 - ✅ **Post placement** — South of house at **40.371800, -105.057964**. Decided 2026-07-27. Post not yet purchased or installed.
 - ✅ **Solar panel orientation** — South-facing, **~40° tilt** (match latitude: 40.3718°N). Bracket/mount not yet sourced.
-- ⬜ **Main electronics enclosure** — Two candidates, not yet purchased (see Inventory S1/S2):
-  - **NHWE-S (small):** [Newhouse Electric NEMA 4X](https://www.homedepot.com/pep/NEWHOUSE-ELECTRIC-NEMA-4X-2-95-in-L-x-3-54-in-W-x-5-91-in-H-PC-Plastic-Gray-Weatherproof-Electrical-Junction-Box-with-Hinged-Cover-NHWE-S/330789991) · 2.95"×3.54"×5.91" exterior · compact but verify interior fits full stack
-  - **NHWE-M (medium):** [Newhouse Electric NEMA 4X](https://www.homedepot.com/pep/NEWHOUSE-ELECTRIC-NEMA-4X-4-72-in-L-x-6-3-in-W-x-8-66-in-H-PC-Plastic-Gray-Weatherproof-Electrical-Junction-Box-with-Hinged-Cover-NHWE-M/330790682) · 4.72"×6.3"×8.66" exterior · more room for internal layout and cable management
+- ✅ **Main electronics enclosure selected** — [VEVOR PV Combiner Box](https://www.homedepot.com/p/328790318) · 6.69"×9.06"×4.33" exterior (IP65) · has pre-installed mounting plate with grid — components mount directly with standoffs, no custom back plate needed. Not yet purchased.
+- ⬜ **Enclosure internal layout** — Need to plan component positions on the mounting plate. Key inputs: (1) measure actual usable plate area, (2) confirm whether existing fuse/breaker hardware is removable. Use draw.io at 1:1 scale to plan before drilling. See component footprints in Parts Inventory. and cable management
 - ⬜ **Enclosure internal layout** — Component positions and mounting not yet designed. All components have corner mounting holes. Likely 3D printed internal back plate. See Physical Layout diagram below.
 - ✅ **BME280 housing STL** — Top candidate: [Thingiverse thing:3222082](https://www.thingiverse.com/thing:3222082/remixes) (Stevenson screen with arm bracket and cable management). Not yet printed.
 - ⬜ **Anemometer mounting** — Height TBD (standard is ~10m; practical height depends on post). Must be clear of obstructions in all directions.
@@ -84,7 +83,7 @@ graph TB
     WIND_EXT["🌬 Anemometer\nWeatherStationSensorKit01\nRJ11 cable\n🟡 in hand"]:::inhand
     RAIN_EXT["🌧 Rain Gauge\nWeatherStationSensorKit01\nRJ11 cable\n🟡 in hand"]:::inhand
 
-    subgraph ENCLOSURE ["Main Enclosure — NEMA 4X (2 candidates)\nNHWE-S 2.95×3.54×5.91in or NHWE-M 4.72×6.3×8.66in\n⬜ not yet purchased · mounted on 4×4 post"]
+    subgraph ENCLOSURE ["VEVOR PV Combiner Box (IP65)\n6.69×9.06×4.33in exterior · grid mounting plate\n⬜ not yet purchased · mounted on 4×4 post"]
         MCU_STACK["PowerFeather + ProtoWing\n(stacked · corner-mounted\nto internal back plate)\n🟢 tested"]:::tested
         LIPO_INT["LiPo Battery\n40mAh · JST-SH\n🟢 tested"]:::tested
         RJ11_INT["SparkFun RJ11 Breakout\n+ uxcell 6P6C jacks\n🟡 in hand"]:::inhand
@@ -159,12 +158,11 @@ Tracking all parts for the weather station build. Fill in prices as purchased.
 
 | ID | Component | Source | Qty Bought | Qty Needed | Status | Price Paid | Shipping Paid | Price Used | Notes |
 |----|-----------|--------|:----------:|:----------:|--------|:----------:|:------------:|:----------:|-------|
-| S1 | NEMA 4X enclosure NHWE-S (small) | [Home Depot](https://www.homedepot.com/pep/NEWHOUSE-ELECTRIC-NEMA-4X-2-95-in-L-x-3-54-in-W-x-5-91-in-H-PC-Plastic-Gray-Weatherproof-Electrical-Junction-Box-with-Hinged-Cover-NHWE-S/330789991) | — | 1 | ⬜ candidate | — | — | — | 2.95×3.54×5.91" exterior; verify interior fit |
-| S2 | NEMA 4X enclosure NHWE-M (medium) | [Home Depot](https://www.homedepot.com/pep/NEWHOUSE-ELECTRIC-NEMA-4X-4-72-in-L-x-6-3-in-W-x-8-66-in-H-PC-Plastic-Gray-Weatherproof-Electrical-Junction-Box-with-Hinged-Cover-NHWE-M/330790682) | — | 1 | ⬜ candidate | — | — | — | 4.72×6.3×8.66" exterior; more layout room |
-| S3 | 4×4" post | TBD | — | 1 | ⬜ not purchased | — | — | — | Mounting structure for all components |
-| S4 | Solar panel tilt bracket (~40°) | TBD | — | 1 | ⬜ not sourced | — | — | — | South-facing, 40° tilt |
-| S5 | Cable glands | TBD | — | TBD | ⬜ not sourced | — | — | prorated | Count + size TBD once wiring finalized |
-| S6 | Post anchor / base hardware | TBD | — | 1 set | ⬜ not sourced | — | — | — | Ground mount for 4×4 post |
+| S1 | VEVOR PV Combiner Box 4-String | [Home Depot](https://www.homedepot.com/p/328790318) | — | 1 | ⬜ not purchased | — | — | — | 6.69×9.06×4.33" exterior, IP65, grid mounting plate |
+| S2 | 4×4" post | TBD | — | 1 | ⬜ not purchased | — | — | — | Mounting structure for all components |
+| S3 | Solar panel tilt bracket (~40°) | TBD | — | 1 | ⬜ not sourced | — | — | — | South-facing, 40° tilt |
+| S4 | Cable glands | TBD | — | TBD | ⬜ not sourced | — | — | prorated | Count + size TBD once wiring finalized |
+| S5 | Post anchor / base hardware | TBD | — | 1 set | ⬜ not sourced | — | — | — | Ground mount for 4×4 post |
 
 ## MCU Setup Log
 
